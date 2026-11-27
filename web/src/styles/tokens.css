@@ -1,0 +1,15 @@
+:root {
+  --ss-forest-950: #0F1A14; --ss-forest-800: #1E3326; --ss-moss-600: #4A6B3A; --ss-lichen-300: #B9C4AE;
+  --ss-bone-50: #F4EFE4; --ss-paper: #FBF8F1; --ss-bone-200: #E3D9C4;
+  --ss-ink-900: #1C1F1A; --ss-ink-600: #4E5348;
+  --ss-ochre-400: #D9A441; --ss-ochre-700: #8A5A12;
+  --ss-fail: #A3362A; --ss-pass: #2F6B3F; --ss-review: #7A5C12;
+  --ss-font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --ss-font-body: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ss-fs-0: clamp(.9rem, .88rem + .1vw, .975rem); --ss-fs-1: 1.0625rem; --ss-fs-2: 1.25rem;
+  --ss-fs-3: clamp(1.5rem, 1.3rem + 1vw, 2rem); --ss-fs-4: clamp(2.2rem, 1.6rem + 3vw, 4rem);
+  --ss-s1: .25rem; --ss-s2: .5rem; --ss-s3: .75rem; --ss-s4: 1rem; --ss-s5: 1.5rem; --ss-s6: 2.5rem; --ss-s7: 4rem;
+  --ss-radius: 14px; --ss-radius-sm: 8px;
+  --ss-shadow: 0 1px 2px rgba(15,26,20,.08), 0 8px 24px rgba(15,26,20,.08);
+  --ss-ease: cubic-bezier(.2,.7,.2,1);
+}

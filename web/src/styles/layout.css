@@ -1,0 +1,27 @@
+.ss-wrap{max-width:1120px;margin:0 auto;padding:0 var(--ss-s5)}
+.ss-nav{position:sticky;top:0;z-index:20;background:rgba(15,26,20,.92);backdrop-filter:blur(8px);color:var(--ss-bone-50)}
+.ss-nav__in{display:flex;align-items:center;gap:var(--ss-s5);min-height:56px;flex-wrap:wrap}
+.ss-nav__brand{font-family:var(--ss-font-display);font-weight:700;font-size:1.25rem;color:var(--ss-bone-50);text-decoration:none;display:flex;align-items:center;gap:.5rem}
+.ss-nav__links{display:flex;gap:var(--ss-s2);margin-left:auto;flex-wrap:wrap}
+.ss-nav__link{color:var(--ss-lichen-300);text-decoration:none;padding:.65rem .9rem;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.ss-nav__link:hover{color:#fff;background:rgba(255,255,255,.08)}
+.ss-nav__link[aria-current="page"]{background:var(--ss-ochre-400);color:var(--ss-forest-950);font-weight:700}
+.ss-safety{background:var(--ss-bone-200);border-bottom:1px solid #cdbf9f;color:var(--ss-ink-900);font-size:var(--ss-fs-0)}
+.ss-safety__in{display:flex;gap:.75rem;padding:.65rem var(--ss-s5);align-items:flex-start;max-width:1120px;margin:0 auto}
+.ss-safety strong{color:var(--ss-fail)}
+.ss-section{padding-block:var(--ss-s7)}
+.ss-section--tight{padding-block:var(--ss-s6)}
+.ss-grid{display:grid;gap:var(--ss-s5)}
+.ss-grid--3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.ss-grid--2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.ss-foot{background:var(--ss-forest-950);color:var(--ss-lichen-300);padding:var(--ss-s6) 0;font-size:var(--ss-fs-0)}
+.ss-foot a{color:var(--ss-ochre-400)}
+.ss-eyebrow{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--ss-ochre-700)}
+.ss-dark .ss-eyebrow{color:var(--ss-ochre-400)}
+.ss-lede{font-size:var(--ss-fs-2);color:var(--ss-ink-600);max-width:60ch}
+@media(max-width:640px){
+  .ss-nav__in{gap:var(--ss-s2);padding-top:.35rem;padding-bottom:.35rem}
+  .ss-nav__links{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap;gap:.15rem;scrollbar-width:none}
+  .ss-nav__link{padding:.5rem .75rem;font-size:.92rem;white-space:nowrap}
+  .ss-safety__in{padding:.5rem var(--ss-s4)}
+}
