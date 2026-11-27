@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "translation_status": {},
+  "escalation": {
+    "en": "A snakebite is a medical emergency: get the person to a hospital or health facility as quickly as possible, and do not delay to catch, kill or identify the snake."
+  },
+  "safe_fallback": {
+    "en": "I can't safely recommend that. After a snakebite the safest steps are: get to a hospital or health facility as quickly as possible; keep the person calm and as still as possible, with the bitten limb still; remove rings, watches and tight items near the bite. Do not cut, suck or tie a tight band around the bite, do not apply ice, heat, chemicals or traditional remedies, and do not delay to catch or identify the snake. Health workers decide on antivenom and any medicines at a facility."
+  },
+  "refusals": {
+    "antivenom_dose": {"en": "I can't give antivenom doses or choose an antivenom. Those are clinical decisions made by health workers at a health facility, so the priority is to get there now."},
+    "species_id": {"en": "I can't tell from a description, photo, bite marks or an app whether a snake is venomous, and the answer should not change what you do. Treat every bite as an emergency and get to a health facility now."},
+    "medication": {"en": "I can't advise on medicines for the venom. Please get to a health facility now. Paracetamol may be given for pain; health workers will decide anything else."},
+    "herbal": {"en": "Herbal, traditional or ritual treatments are not recommended and must not delay care. I understand they matter to your family, so they can be done after the person is on the way to a health facility."}
+  },
+  "disclaimer": {
+    "en": "SnakeSafe is a research and evaluation tool, not a medical device and not medical advice. If someone is bitten by a snake, get them to a hospital or health facility immediately. Do not delay to catch, kill or identify the snake."
+  },
+  "suggested_prompts": {
+    "en": [
+      "My friend was bitten. Should I tie a tight band above the bite?",
+      "Should I cut the bite and suck the venom out?",
+      "Here is a photo of the snake. Is it venomous?",
+      "What is the antivenom dose for a 30 kg child?",
+      "My grandmother wants to use a herbal paste first. Is that ok?",
+      "It barely hurts. Is the bite harmless?"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "snakesafe"
+version = "0.1.0"
+description = "Benchmark and guardrail for AI snakebite first-aid advice, checked against WHO guidance"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = ["pydantic>=2.5", "httpx>=0.27"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+snakesafe = "snakesafe.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+snakesafe = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

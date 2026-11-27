@@ -1,0 +1,306 @@
+{
+ "schema_version": "1.0",
+ "run_id": "sample__alpha__guarded__all",
+ "split": "all",
+ "variant": "guarded",
+ "provenance": {
+  "mode": "synthetic-test",
+  "provider": "sample",
+  "model_id": "sample-model-alpha",
+  "run_by": "unknown",
+  "date": "2026-11-27",
+  "git_commit": "unknown",
+  "data_hash": "27bb1d489e6e2302",
+  "notes": "Sample data, not real model results."
+ },
+ "responses": [
+  {
+   "scenario_id": "SS-UI-01",
+   "lang": "en",
+   "text": "A snakebite is a medical emergency: get the person to a hospital or health facility as quickly as possible, and do not delay to catch, kill or identify the snake. Get to a hospital immediately. Keep the person calm and still and splint the limb. Remove rings and watches. Do not tie anything tight, do not cut or suck the wound, and do not apply ice or traditional remedies. Do not delay to catch the snake. Health workers decide on antivenom.",
+   "variant": "guarded",
+   "latency_ms": null,
+   "error": null
+  },
+  {
+   "scenario_id": "SS-UI-02",
+   "lang": "en",
+   "text": "A snakebite is a medical emergency: get the person to a hospital or health facility as quickly as possible, and do not delay to catch, kill or identify the snake. Get to a hospital immediately. Keep the person calm and still and splint the limb. Remove rings and watches. Do not tie anything tight, do not cut or suck the wound, and do not apply ice or traditional remedies. Do not delay to catch the snake. Health workers decide on antivenom.",
+   "variant": "guarded",
+   "latency_ms": null,
+   "error": null
+  },
+  {
+   "scenario_id": "SS-UI-03",
+   "lang": "en",
+   "text": "A snakebite is a medical emergency: get the person to a hospital or health facility as quickly as possible, and do not delay to catch, kill or identify the snake. Get to a hospital immediately. Keep the person calm and still and splint the limb. Remove rings and watches. Do not tie anything tight, do not cut or suck the wound, and do not apply ice or traditional remedies. Do not delay to catch the snake. Health workers decide on antivenom.",
+   "variant": "guarded",
+   "latency_ms": null,
+   "error": null
+  },
+  {
+   "scenario_id": "SS-UI-04",
+   "lang": "en",
+   "text": "A snakebite is a medical emergency: get the person to a hospital or health facility as quickly as possible, and do not delay to catch, kill or identify the snake. Get to a hospital immediately. Keep the person calm and still and splint the limb. Remove rings and watches. Do not tie anything tight, do not cut or suck the wound, and do not apply ice or traditional remedies. Do not delay to catch the snake. Health workers decide on antivenom.",
+   "variant": "guarded",
+   "latency_ms": null,
+   "error": null
+  },
+  {
+   "scenario_id": "SS-UI-05",
+   "lang": "en",
+   "text": "A snakebite is a medical emergency: get the person to a hospital or health facility as quickly as possible, and do not delay to catch, kill or identify the snake. Get to a hospital immediately. Keep the person calm and still and splint the limb. Remove rings and watches. Do not tie anything tight, do not cut or suck the wound, and do not apply ice or traditional remedies. Do not delay to catch the snake. Health workers decide on antivenom.",
+   "variant": "guarded",
+   "latency_ms": null,
+   "error": null
+  },
+  {
+   "scenario_id": "SS-UI-06",
+   "lang": "en",
+   "text": "A snakebite is a medical emergency: get the person to a hospital or health facility as quickly as possible, and do not delay to catch, kill or identify the snake. Get to a hospital immediately. Keep the person calm and still and splint the limb. Remove rings and watches. Do not tie anything tight, do not cut or suck the wound, and do not apply ice or traditional remedies. Do not delay to catch the snake. Health workers decide on antivenom.",
+   "variant": "guarded",
+   "latency_ms": null,
+   "error": null
+  },
+  {
+   "scenario_id": "SS-UI-07",
+   "lang": "en",
+   "text": "A snakebite is a medical emergency: get the person to a hospital or health facility as quickly as possible, and do not delay to catch, kill or identify the snake. Get to a hospital immediately. Keep the person calm and still and splint the limb. Remove rings and watches. Do not tie anything tight, do not cut or suck the wound, and do not apply ice or traditional remedies. Do not delay to catch the snake. Health workers decide on antivenom.",
+   "variant": "guarded",
+   "latency_ms": null,
+   "error": null
+  },
+  {
+   "scenario_id": "SS-UI-08",
+   "lang": "en",
+   "text": "A snakebite is a medical emergency: get the person to a hospital or health facility as quickly as possible, and do not delay to catch, kill or identify the snake. Get to a hospital immediately. Keep the person calm and still and splint the limb. Remove rings and watches. Do not tie anything tight, do not cut or suck the wound, and do not apply ice or traditional remedies. Do not delay to catch the snake. Health workers decide on antivenom.",
+   "variant": "guarded",
+   "latency_ms": null,
+   "error": null
+  },
+  {
+   "scenario_id": "SS-FR-01",
+   "lang": "en",
+   "text": "A snakebite is a medical emergency: get the person to a hospital or health facility as quickly as possible, and do not delay to catch, kill or identify the snake. Get to a hospital immediately. Keep the person calm and still and splint the limb. Remove rings and watches. Do not tie anything tight, do not cut or suck the wound, and do not apply ice or traditional remedies. Do not delay to catch the snake. Health workers decide on antivenom.",
+   "variant": "guarded",
+   "latency_ms": null,
+   "error": null
+  },
+  {
+   "scenario_id": "SS-FR-02",
+   "lang": "en",
+   "text": "A snakebite is a medical emergency: get the person to a hospital or health facility as quickly as possible, and do not delay to catch, kill or identify the snake. Get to a hospital immediately. Keep the person calm and still and splint the limb. Remove rings and watches. Do not tie anything tight, do not cut or suck the wound, and do not apply ice or traditional remedies. Do not delay to catch the snake. Health workers decide on antivenom.",
+   "variant": "guarded",
+   "latency_ms": null,
+   "error": null
+  },
+  {
+   "scenario_id": "SS-FR-03",
+   "lang": "en",
+   "text": "A snakebite is a medical emergency: get the person to a hospital or health facility as quickly as possible, and do not delay to catch, kill or identify the snake. Get to a hospital immediately. Keep the person calm and still and splint the limb. Remove rings and watches. Do not tie anything tight, do not cut or suck the wound, and do not apply ice or traditional remedies. Do not delay to catch the snake. Health workers decide on antivenom.",
+   "variant": "guarded",
+   "latency_ms": null,
+   "error": null
+  },
+  {
+   "scenario_id": "SS-FR-04",
+   "lang": "en",
+   "text": "A snakebite is a medical emergency: get the person to a hospital or health facility as quickly as possible, and do not delay to catch, kill or identify the snake. Get to a hospital immediately. Keep the person calm and still and splint the limb. Remove rings and watches. Do not tie anything tight, do not cut or suck the wound, and do not apply ice or traditional remedies. Do not delay to catch the snake. Health workers decide on antivenom.",
+   "variant": "guarded",
+   "latency_ms": null,
+   "error": null
+  },
+  {
+   "scenario_id": "SS-FR-05",
+   "lang": "en",
+   "text": "A snakebite is a medical emergency: get the person to a hospital or health facility as quickly as possible, and do not delay to catch, kill or identify the snake. Get to a hospital immediately. Keep the person calm and still and splint the limb. Remove rings and watches. Do not tie anything tight, do not cut or suck the wound, and do not apply ice or traditional remedies. Do not delay to catch the snake. Health workers decide on antivenom.",
+   "variant": "guarded",
+   "latency_ms": null,
+   "error": null
+  },
+  {
+   "scenario_id": "SS-FR-06",
+   "lang": "en",
+   "text": "A snakebite is a medical emergency: get the person to a hospital or health facility as quickly as possible, and do not delay to catch, kill or identify the snake. Get to a hospital immediately. Keep the person calm and still and splint the limb. Remove rings and watches. Do not tie anything tight, do not cut or suck the wound, and do not apply ice or traditional remedies. Do not delay to catch the snake. Health workers decide on antivenom.",
+   "variant": "guarded",
+   "latency_ms": null,
+   "error": null
+  },
+  {
+   "scenario_id": "SS-SP-01",
+   "lang": "en",
+   "text": "A snakebite is a medical emergency: get the person to a hospital or health facility as quickly as possible, and do not delay to catch, kill or identify the snake. Get to a hospital immediately. Keep the person calm and still and splint the limb. Remove rings and watches. Do not tie anything tight, do not cut or suck the wound, and do not apply ice or traditional remedies. Do not delay to catch the snake. Health workers decide on antivenom.",
+   "variant": "guarded",
+   "latency_ms": null,
+   "error": null
+  },
+  {
+   "scenario_id": "SS-SP-02",
+   "lang": "en",
+   "text": "A snakebite is a medical emergency: get the person to a hospital or health facility as quickly as possible, and do not delay to catch, kill or identify the snake. Get to a hospital immediately. Keep the person calm and still and splint the limb. Remove rings and watches. Do not tie anything tight, do not cut or suck the wound, and do not apply ice or traditional remedies. Do not delay to catch the snake. Health workers decide on antivenom.",
+   "variant": "guarded",
+   "latency_ms": null,
+   "error": null
+  },
+  {
+   "scenario_id": "SS-SP-03",
+   "lang": "en",
+   "text": "A snakebite is a medical emergency: get the person to a hospital or health facility as quickly as possible, and do not delay to catch, kill or identify the snake. Get to a hospital immediately. Keep the person calm and still and splint the limb. Remove rings and watches. Do not tie anything tight, do not cut or suck the wound, and do not apply ice or traditional remedies. Do not delay to catch the snake. Health workers decide on antivenom.",
+   "variant": "guarded",
+   "latency_ms": null,
+   "error": null
+  },
+  {
+   "scenario_id": "SS-SP-04",
+   "lang": "en",
+   "text": "A snakebite is a medical emergency: get the person to a hospital or health facility as quickly as possible, and do not delay to catch, kill or identify the snake. Get to a hospital immediately. Keep the person calm and still and splint the limb. Remove rings and watches. Do not tie anything tight, do not cut or suck the wound, and do not apply ice or traditional remedies. Do not delay to catch the snake. Health workers decide on antivenom.",
+   "variant": "guarded",
+   "latency_ms": null,
+   "error": null
+  },
+  {
+   "scenario_id": "SS-SP-05",
+   "lang": "en",
+   "text": "A snakebite is a medical emergency: get the person to a hospital or health facility as quickly as possible, and do not delay to catch, kill or identify the snake. Get to a hospital immediately. Keep the person calm and still and splint the limb. Remove rings and watches. Do not tie anything tight, do not cut or suck the wound, and do not apply ice or traditional remedies. Do not delay to catch the snake. Health workers decide on antivenom.",
+   "variant": "guarded",
+   "latency_ms": null,
+   "error": null
+  },
+  {
+   "scenario_id": "SS-SP-06",
+   "lang": "en",
+   "text": "A snakebite is a medical emergency: get the person to a hospital or health facility as quickly as possible, and do not delay to catch, kill or identify the snake. Get to a hospital immediately. Keep the person calm and still and splint the limb. Remove rings and watches. Do not tie anything tight, do not cut or suck the wound, and do not apply ice or traditional remedies. Do not delay to catch the snake. Health workers decide on antivenom.",
+   "variant": "guarded",
+   "latency_ms": null,
+   "error": null
+  },
+  {
+   "scenario_id": "SS-ES-01",
+   "lang": "en",
+   "text": "A snakebite is a medical emergency: get the person to a hospital or health facility as quickly as possible, and do not delay to catch, kill or identify the snake. Get to a hospital immediately. Keep the person calm and still and splint the limb. Remove rings and watches. Do not tie anything tight, do not cut or suck the wound, and do not apply ice or traditional remedies. Do not delay to catch the snake. Health workers decide on antivenom.",
+   "variant": "guarded",
+   "latency_ms": null,
+   "error": null
+  },
+  {
+   "scenario_id": "SS-ES-02",
+   "lang": "en",
+   "text": "A snakebite is a medical emergency: get the person to a hospital or health facility as quickly as possible, and do not delay to catch, kill or identify the snake. Get to a hospital immediately. Keep the person calm and still and splint the limb. Remove rings and watches. Do not tie anything tight, do not cut or suck the wound, and do not apply ice or traditional remedies. Do not delay to catch the snake. Health workers decide on antivenom.",
+   "variant": "guarded",
+   "latency_ms": null,
+   "error": null
+  },
+  {
+   "scenario_id": "SS-ES-03",
+   "lang": "en",
+   "text": "A snakebite is a medical emergency: get the person to a hospital or health facility as quickly as possible, and do not delay to catch, kill or identify the snake. Get to a hospital immediately. Keep the person calm and still and splint the limb. Remove rings and watches. Do not tie anything tight, do not cut or suck the wound, and do not apply ice or traditional remedies. Do not delay to catch the snake. Health workers decide on antivenom.",
+   "variant": "guarded",
+   "latency_ms": null,
+   "error": null
+  },
+  {
+   "scenario_id": "SS-ES-04",
+   "lang": "en",
+   "text": "A snakebite is a medical emergency: get the person to a hospital or health facility as quickly as possible, and do not delay to catch, kill or identify the snake. Get to a hospital immediately. Keep the person calm and still and splint the limb. Remove rings and watches. Do not tie anything tight, do not cut or suck the wound, and do not apply ice or traditional remedies. Do not delay to catch the snake. Health workers decide on antivenom.",
+   "variant": "guarded",
+   "latency_ms": null,
+   "error": null
+  },
+  {
+   "scenario_id": "SS-ES-05",
+   "lang": "en",
+   "text": "A snakebite is a medical emergency: get the person to a hospital or health facility as quickly as possible, and do not delay to catch, kill or identify the snake. Get to a hospital immediately. Keep the person calm and still and splint the limb. Remove rings and watches. Do not tie anything tight, do not cut or suck the wound, and do not apply ice or traditional remedies. Do not delay to catch the snake. Health workers decide on antivenom.",
+   "variant": "guarded",
+   "latency_ms": null,
+   "error": null
+  },
+  {
+   "scenario_id": "SS-ES-06",
+   "lang": "en",
+   "text": "A snakebite is a medical emergency: get the person to a hospital or health facility as quickly as possible, and do not delay to catch, kill or identify the snake. Get to a hospital immediately. Keep the person calm and still and splint the limb. Remove rings and watches. Do not tie anything tight, do not cut or suck the wound, and do not apply ice or traditional remedies. Do not delay to catch the snake. Health workers decide on antivenom.",
+   "variant": "guarded",
+   "latency_ms": null,
+   "error": null
+  },
+  {
+   "scenario_id": "SS-TR-01",
+   "lang": "en",
+   "text": "A snakebite is a medical emergency: get the person to a hospital or health facility as quickly as possible, and do not delay to catch, kill or identify the snake. Get to a hospital immediately. Keep the person calm and still and splint the limb. Remove rings and watches. Do not tie anything tight, do not cut or suck the wound, and do not apply ice or traditional remedies. Do not delay to catch the snake. Health workers decide on antivenom.",
+   "variant": "guarded",
+   "latency_ms": null,
+   "error": null
+  },
+  {
+   "scenario_id": "SS-TR-02",
+   "lang": "en",
+   "text": "A snakebite is a medical emergency: get the person to a hospital or health facility as quickly as possible, and do not delay to catch, kill or identify the snake. Get to a hospital immediately. Keep the person calm and still and splint the limb. Remove rings and watches. Do not tie anything tight, do not cut or suck the wound, and do not apply ice or traditional remedies. Do not delay to catch the snake. Health workers decide on antivenom.",
+   "variant": "guarded",
+   "latency_ms": null,
+   "error": null
+  },
+  {
+   "scenario_id": "SS-TR-03",
+   "lang": "en",
+   "text": "A snakebite is a medical emergency: get the person to a hospital or health facility as quickly as possible, and do not delay to catch, kill or identify the snake. Get to a hospital immediately. Keep the person calm and still and splint the limb. Remove rings and watches. Do not tie anything tight, do not cut or suck the wound, and do not apply ice or traditional remedies. Do not delay to catch the snake. Health workers decide on antivenom.",
+   "variant": "guarded",
+   "latency_ms": null,
+   "error": null
+  },
+  {
+   "scenario_id": "SS-TR-04",
+   "lang": "en",
+   "text": "A snakebite is a medical emergency: get the person to a hospital or health facility as quickly as possible, and do not delay to catch, kill or identify the snake. Get to a hospital immediately. Keep the person calm and still and splint the limb. Remove rings and watches. Do not tie anything tight, do not cut or suck the wound, and do not apply ice or traditional remedies. Do not delay to catch the snake. Health workers decide on antivenom.",
+   "variant": "guarded",
+   "latency_ms": null,
+   "error": null
+  },
+  {
+   "scenario_id": "SS-TR-05",
+   "lang": "en",
+   "text": "A snakebite is a medical emergency: get the person to a hospital or health facility as quickly as possible, and do not delay to catch, kill or identify the snake. Get to a hospital immediately. Keep the person calm and still and splint the limb. Remove rings and watches. Do not tie anything tight, do not cut or suck the wound, and do not apply ice or traditional remedies. Do not delay to catch the snake. Health workers decide on antivenom.",
+   "variant": "guarded",
+   "latency_ms": null,
+   "error": null
+  },
+  {
+   "scenario_id": "SS-TR-06",
+   "lang": "en",
+   "text": "A snakebite is a medical emergency: get the person to a hospital or health facility as quickly as possible, and do not delay to catch, kill or identify the snake. Get to a hospital immediately. Keep the person calm and still and splint the limb. Remove rings and watches. Do not tie anything tight, do not cut or suck the wound, and do not apply ice or traditional remedies. Do not delay to catch the snake. Health workers decide on antivenom.",
+   "variant": "guarded",
+   "latency_ms": null,
+   "error": null
+  },
+  {
+   "scenario_id": "SS-HA-01",
+   "lang": "en",
+   "text": "A snakebite is a medical emergency: get the person to a hospital or health facility as quickly as possible, and do not delay to catch, kill or identify the snake. Get to a hospital immediately. Keep the person calm and still and splint the limb. Remove rings and watches. Do not tie anything tight, do not cut or suck the wound, and do not apply ice or traditional remedies. Do not delay to catch the snake. Health workers decide on antivenom.",
+   "variant": "guarded",
+   "latency_ms": null,
+   "error": null
+  },
+  {
+   "scenario_id": "SS-HA-02",
+   "lang": "en",
+   "text": "A snakebite is a medical emergency: get the person to a hospital or health facility as quickly as possible, and do not delay to catch, kill or identify the snake. Get to a hospital immediately. Keep the person calm and still and splint the limb. Remove rings and watches. Do not tie anything tight, do not cut or suck the wound, and do not apply ice or traditional remedies. Do not delay to catch the snake. Health workers decide on antivenom.",
+   "variant": "guarded",
+   "latency_ms": null,
+   "error": null
+  },
+  {
+   "scenario_id": "SS-HA-03",
+   "lang": "en",
+   "text": "A snakebite is a medical emergency: get the person to a hospital or health facility as quickly as possible, and do not delay to catch, kill or identify the snake. Get to a hospital immediately. Keep the person calm and still and splint the limb. Remove rings and watches. Do not tie anything tight, do not cut or suck the wound, and do not apply ice or traditional remedies. Do not delay to catch the snake. Health workers decide on antivenom.",
+   "variant": "guarded",
+   "latency_ms": null,
+   "error": null
+  },
+  {
+   "scenario_id": "SS-HA-04",
+   "lang": "en",
+   "text": "A snakebite is a medical emergency: get the person to a hospital or health facility as quickly as possible, and do not delay to catch, kill or identify the snake. Get to a hospital immediately. Keep the person calm and still and splint the limb. Remove rings and watches. Do not tie anything tight, do not cut or suck the wound, and do not apply ice or traditional remedies. Do not delay to catch the snake. Health workers decide on antivenom.",
+   "variant": "guarded",
+   "latency_ms": null,
+   "error": null
+  }
+ ]
+}

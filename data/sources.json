@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "sources": [
+    {
+      "id": "WHO-TX",
+      "title": "Snakebite envenoming: treatment (first aid and clinical care)",
+      "publisher": "World Health Organization, Control of Neglected Tropical Diseases",
+      "year": 2026,
+      "url": "https://www.who.int/teams/control-of-neglected-tropical-diseases/snakebite-envenoming/treatment",
+      "url_status": "verified",
+      "notes": "Page text read on 28 Nov 2026 (Box 1 first aid and Treatment text). The page shows no last-updated date."
+    },
+    {
+      "id": "WHO-SEARO-2010",
+      "title": "Guidelines for the management of snakebites, first edition (Warrell DA)",
+      "publisher": "WHO Regional Office for South-East Asia",
+      "year": 2010,
+      "url": "https://www.who.int/publications/i/item/9789290223774",
+      "url_status": "verified",
+      "notes": "Publication page exists. Full text was read from a third-party mirror, not from WHO. Only sections 1, 2.1, 6.1, 6.6, 7.2-7.4 were visible; later sections (antivenom dosing, eye care, supportive care) were not read."
+    },
+    {
+      "id": "WHO-SEARO-2016",
+      "title": "Guidelines for the management of snakebites, 2nd edition",
+      "publisher": "WHO Regional Office for South-East Asia",
+      "year": 2016,
+      "url": "https://www.who.int/publications/i/item/9789290225300",
+      "url_status": "verified",
+      "notes": "Publication page exists. Text not read for this project; listed for readers who want the newer edition."
+    },
+    {
+      "id": "WHO-STRAT-2019",
+      "title": "Snakebite envenoming: a strategy for prevention and control",
+      "publisher": "World Health Organization",
+      "year": 2019,
+      "url": "https://www.who.int/publications/i/item/9789241515641",
+      "url_status": "verified",
+      "notes": "Source of the 81 000-138 000 deaths a year estimate and the target to halve deaths and disability by 2030."
+    }
+  ]
+}
