@@ -1,21 +1,23 @@
-// Static SVG coiled snake (no realistic species markings) used when 3D is unavailable.
+// Static SVG misty forest with sunbeams, used when 3D is unavailable (no WebGL, reduced motion, low power).
 export function fallbackSvg() {
   const ns = 'http://www.w3.org/2000/svg';
   const s = document.createElementNS(ns, 'svg');
-  s.setAttribute('viewBox', '0 0 400 400'); s.setAttribute('role', 'img');
-  s.setAttribute('aria-label', 'Illustration of a coiled snake resting on forest leaves');
+  s.setAttribute('viewBox', '0 0 1200 700'); s.setAttribute('preserveAspectRatio', 'xMidYMid slice'); s.setAttribute('role', 'img');
+  s.setAttribute('aria-label', 'Illustration of a misty forest with sunbeams through the trees');
+  const trunk = (x, w, c, o) => `<rect x="${x}" y="-20" width="${w}" height="760" fill="${c}" opacity="${o}" rx="${w / 3}"/>`;
   s.innerHTML = `
-  <defs><radialGradient id="g" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#2d4a36"/><stop offset="1" stop-color="#0F1A14"/></radialGradient>
-  <pattern id="p" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#5d7f48"/><path d="M7 0l7 7-7 7-7-7z" fill="#3d5a30"/></pattern></defs>
-  <ellipse cx="200" cy="300" rx="170" ry="60" fill="url(#g)"/>
-  ${[[90,300,18],[310,305,16],[150,330,14],[260,335,15],[200,350,12],[60,320,12],[340,325,12]].map(([x,y,r],i)=>`<ellipse cx="${x}" cy="${y}" rx="${r*1.6}" ry="${r*.7}" fill="${['#8a5a12','#a8782a','#4A6B3A','#6b5a2a'][i%4]}" opacity=".85" transform="rotate(${i*37} ${x} ${y})"/>`).join('')}
-  <g fill="none" stroke-linecap="round">
-   <path d="M95 285c-10-40 40-60 105-60s110 25 100 60c-8 30-70 40-100 40s-95-8-105-40z" stroke="#3d5a30" stroke-width="40"/>
-   <path d="M120 255c20-35 140-35 160 0 12 22-30 36-80 36s-90-14-80-36z" stroke="#4A6B3A" stroke-width="34"/>
-   <path d="M150 232c20-20 80-20 100 0 8 12-20 22-50 22s-58-10-50-22z" stroke="#5d7f48" stroke-width="28"/>
-   <path d="M95 285c-10-40 40-60 105-60s110 25 100 60c-8 30-70 40-100 40s-95-8-105-40z" stroke="url(#p)" stroke-width="40" opacity=".5"/>
-  </g>
-  <path d="M200 205c-6-50 10-110 40-130 14-9 30-4 32 8 2 10-12 14-22 22-16 14-20 60-18 100z" fill="#5d7f48"/>
-  <ellipse cx="264" cy="82" rx="20" ry="13" fill="#4A6B3A" transform="rotate(-30 264 82)"/><circle cx="270" cy="76" r="3" fill="#D9A441"/>`;
+  <defs>
+   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9c27a"/><stop offset=".25" stop-color="#7e9b6a"/><stop offset=".6" stop-color="#2c4a38"/><stop offset="1" stop-color="#0F1A14"/></linearGradient>
+   <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe3a8" stop-opacity="0"/></linearGradient>
+   <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd6bf" stop-opacity="0"/><stop offset=".5" stop-color="#bcd6bf" stop-opacity=".35"/><stop offset="1" stop-color="#bcd6bf" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#sky)"/>
+  ${[80, 210, 420, 560, 760, 900, 1040].map((x, i) => trunk(x, 26 + (i % 3) * 8, '#3d5a47', .45)).join('')}
+  <rect y="360" width="1200" height="90" fill="url(#mist)"/>
+  ${[10, 150, 330, 480, 690, 840, 1000, 1130].map((x, i) => trunk(x, 40 + (i % 3) * 14, '#22362a', .75)).join('')}
+  <g opacity=".8">${[560, 700, 850, 1000].map((x, i) => `<polygon points="${x},-20 ${x + 90 + i * 12},-20 ${x - 160},700 ${x - 330},700" fill="url(#ray)"/>`).join('')}</g>
+  <rect y="470" width="1200" height="90" fill="url(#mist)"/>
+  <rect y="560" width="1200" height="140" fill="#12201a"/>
+  ${Array.from({ length: 70 }, (_, i) => { const x = (i * 97) % 1200, h = 40 + (i * 37) % 70; return `<path d="M${x} 700 q${(i % 2 ? 8 : -8)} ${-h / 2} ${(i % 3) * 5 - 5} ${-h}" stroke="${['#4A6B3A', '#6b8f4e', '#3d5a30'][i % 3]}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"/>`; }).join('')}`;
   return s;
 }

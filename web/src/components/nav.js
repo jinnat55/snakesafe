@@ -12,7 +12,7 @@ export function nav(current) {
 function logo() {
   const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   s.setAttribute('viewBox', '0 0 32 32'); s.setAttribute('width', '26'); s.setAttribute('height', '26'); s.setAttribute('aria-hidden', 'true');
-  s.innerHTML = '<path d="M16 5c-6 0-9 4-6 7s9 1 9 5-6 5-9 3" fill="none" stroke="#D9A441" stroke-width="3" stroke-linecap="round"/>';
+  s.innerHTML = '<path d="M6 26C6 12 14 5 27 5c0 13-7 21-19 21z" fill="#D9A441"/><path d="M6 26C12 18 17 13 24 9" stroke="#0F1A14" stroke-width="2" fill="none" stroke-linecap="round"/>';
   return s;
 }
 

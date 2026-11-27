@@ -1,12 +1,8 @@
 .ss-hero{position:relative;background:radial-gradient(120% 90% at 70% 40%,#26402f 0%,var(--ss-forest-950) 70%);color:var(--ss-bone-50);overflow:hidden;min-height:min(86vh,760px);display:grid}
-.ss-hero__in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:var(--ss-s5);align-items:center;padding-top:var(--ss-s6);padding-bottom:var(--ss-s6)}
 .ss-hero h1{color:var(--ss-bone-50);margin-bottom:var(--ss-s4)}
 .ss-hero h1 em{font-style:italic;color:var(--ss-ochre-400)}
 .ss-hero .ss-lede{color:var(--ss-lichen-300)}
-.ss-hero__stage{position:relative;aspect-ratio:1/1;min-height:300px;width:100%}
-.ss-hero__stage canvas,.ss-hero__stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ss-hero__cta{display:flex;gap:var(--ss-s3);flex-wrap:wrap;margin-top:var(--ss-s5)}
-@media(max-width:820px){.ss-hero__in{grid-template-columns:1fr}.ss-hero__stage{order:-1;aspect-ratio:4/3;max-height:340px}}
 .ss-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.7rem 1.3rem;border-radius:999px;border:2px solid transparent;text-decoration:none;font-weight:700;transition:transform .2s var(--ss-ease),background .2s}
 .ss-btn--primary{background:var(--ss-ochre-400);color:var(--ss-forest-950)} .ss-btn--primary:hover{background:#e6b556;color:var(--ss-forest-950);transform:translateY(-2px)}
 .ss-btn--ghost{border-color:var(--ss-lichen-300);color:var(--ss-bone-50)} .ss-btn--ghost:hover{background:rgba(255,255,255,.1);color:#fff}
@@ -66,3 +62,11 @@
   .ss-card{padding:var(--ss-s4)}
 }
 .ss-compare>*{min-width:0}
+
+.ss-hero{min-height:min(88vh,800px)}
+.ss-hero__stage{position:absolute;inset:0;z-index:0}
+.ss-hero__stage canvas,.ss-hero__stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ss-hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(10,18,13,.9) 0%,rgba(10,18,13,.62) 42%,rgba(10,18,13,.08) 78%),linear-gradient(0deg,rgba(10,18,13,.55),transparent 35%)}
+.ss-hero__in{width:100%;position:relative;z-index:2;display:block;max-width:1120px;padding-top:var(--ss-s7);padding-bottom:var(--ss-s7);align-self:center}
+.ss-hero__copy{max-width:640px}
+@media(max-width:820px){.ss-hero::before{background:linear-gradient(0deg,rgba(10,18,13,.92) 0%,rgba(10,18,13,.7) 60%,rgba(10,18,13,.35) 100%)}.ss-hero__in{padding-top:var(--ss-s6);padding-bottom:var(--ss-s6)}}

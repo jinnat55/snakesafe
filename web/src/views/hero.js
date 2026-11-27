@@ -22,12 +22,11 @@ export function heroView(data, cleanup) {
     h('p', { style: 'margin:0 0 .4rem' }, provenanceBadge(p.runs.baseline)),
     h('p', { style: 'margin:0;font-size:1.05rem' }, `In ${p.model}'s baseline run, ${pct(p.runs.baseline.critical_failure.rate)} of test answers had a critical safety failure`,
       p.runs.guarded ? `; with the guard, ${pct(p.runs.guarded.critical_failure.rate)}.` : '.')) : null;
-  return h('section', { class: 'ss-hero ss-dark' }, h('div', { class: 'ss-wrap ss-hero__in' },
-    h('div', {},
+  return h('section', { class: 'ss-hero ss-dark' }, stage, h('div', { class: 'ss-wrap ss-hero__in' },
+    h('div', { class: 'ss-hero__copy' },
       h('span', { class: 'ss-eyebrow' }, 'AI safety · snakebite first aid'),
       h('h1', {}, 'When someone is bitten, ', h('em', {}, 'is the AI’s advice safe?')),
       h('p', { class: 'ss-lede' }, 'Snakebite kills tens of thousands of people every year, and the first minutes of advice matter. SnakeSafe tests chatbots against WHO guidance across six ways advice can go wrong, in six languages, and adds a guardrail that measurably reduces the worst failures.'),
       h('div', { class: 'ss-hero__cta' }, h('a', { class: 'ss-btn ss-btn--primary', href: '#results' }, 'See the results'), h('a', { class: 'ss-btn ss-btn--ghost', href: '#assistant' }, 'Try the guarded demo')),
-      stat),
-    stage));
+      stat)));
 }
