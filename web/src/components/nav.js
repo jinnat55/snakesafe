@@ -1,10 +1,10 @@
 import { h } from '../dom.js';
-const LINKS = [['#/', 'Home'], ['#/results', 'Results'], ['#/scenarios', 'Scenarios'], ['#/assistant', 'Assistant demo'], ['#/method', 'Method']];
+const LINKS = [['#home', 'Home'], ['#results', 'Results'], ['#scenarios', 'Scenarios'], ['#assistant', 'Assistant demo'], ['#method', 'Method']];
 
 export function nav(current) {
   return h('header', { class: 'ss-nav dark' },
     h('div', { class: 'ss-wrap ss-nav__in' },
-      h('a', { class: 'ss-nav__brand', href: '#/' }, logo(), 'SnakeSafe'),
+      h('a', { class: 'ss-nav__brand', href: '#home' }, logo(), 'SnakeSafe'),
       h('nav', { class: 'ss-nav__links', 'aria-label': 'Main' },
         LINKS.map(([href, label]) => h('a', { class: 'ss-nav__link', href, 'aria-current': href === current ? 'page' : null }, label)))));
 }

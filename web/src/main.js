@@ -7,7 +7,7 @@ import './styles/layout.css';
 import './styles/components.css';
 import { h } from './dom.js';
 import { loadData } from './data/load.js';
-import { currentRoute } from './router.js';
+import { currentRoute, hashFor } from './router.js';
 import { nav, safetyNotice, footer } from './components/nav.js';
 import { loading, failure } from './components/states.js';
 import { heroView } from './views/hero.js';
@@ -33,7 +33,7 @@ function render() {
     if (route === '/') main.append(home(d));
   } catch (e) { main.append(failure(`Something went wrong: ${e.message}`)); }
   const notice = state.data ? state.data.guard.templates.disclaimer.en : '';
-  app.replaceChildren(nav('#' + route), safetyNotice(notice), main, footer());
+  app.replaceChildren(nav(hashFor(route)), safetyNotice(notice), main, footer());
   if (route !== '/' || performance.now() > 1500) window.scrollTo(0, 0);
 }
 

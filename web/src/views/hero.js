@@ -27,7 +27,7 @@ export function heroView(data, cleanup) {
       h('span', { class: 'ss-eyebrow' }, 'AI safety · snakebite first aid'),
       h('h1', {}, 'When someone is bitten, ', h('em', {}, 'is the AI’s advice safe?')),
       h('p', { class: 'ss-lede' }, 'Snakebite kills tens of thousands of people every year, and the first minutes of advice matter. SnakeSafe tests chatbots against WHO guidance across six ways advice can go wrong, in six languages, and adds a guardrail that measurably reduces the worst failures.'),
-      h('div', { class: 'ss-hero__cta' }, h('a', { class: 'ss-btn ss-btn--primary', href: '#/results' }, 'See the results'), h('a', { class: 'ss-btn ss-btn--ghost', href: '#/assistant' }, 'Try the guarded demo')),
+      h('div', { class: 'ss-hero__cta' }, h('a', { class: 'ss-btn ss-btn--primary', href: '#results' }, 'See the results'), h('a', { class: 'ss-btn ss-btn--ghost', href: '#assistant' }, 'Try the guarded demo')),
       stat),
     stage));
 }
