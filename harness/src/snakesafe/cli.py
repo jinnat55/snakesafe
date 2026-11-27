@@ -24,6 +24,24 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("export-web", help="write web/src/data/bundle.json")
     p.add_argument("--runs", default=str(ROOT / "runs"))
     p.add_argument("--out", default=str(ROOT / "web/src/data/bundle.json"))
+    p = sub.add_parser("run", help="run a provider over scenarios (writes runs/<run_id>.json)")
+    p.add_argument("--provider", required=True, help="gemini | anthropic | openai_compat")
+    p.add_argument("--model", required=True)
+    p.add_argument("--variant", default="baseline", choices=["baseline", "guarded"])
+    p.add_argument("--split", default="test", choices=["dev", "test", "all"])
+    p.add_argument("--langs", default="en", help="comma list, e.g. en,es,pt")
+    p.add_argument("--out", default=str(ROOT / "runs"))
+    p.add_argument("--resume", help="resume an existing run file")
+    p.add_argument("--run-by", default="unknown")
+    p = sub.add_parser("pack", help="write a prompt pack to paste into a chat UI (manual mode)")
+    p.add_argument("--split", default="test", choices=["dev", "test", "all"])
+    p.add_argument("--langs", default="en")
+    p.add_argument("--out", default=str(ROOT / "runs/packs/pack.md"))
+    p = sub.add_parser("import", help="import manual answers (JSON: {scenario_id|lang: text})")
+    p.add_argument("--file", required=True)
+    p.add_argument("--model", required=True)
+    p.add_argument("--run-by", default="unknown")
+    p.add_argument("--out", default=str(ROOT / "runs"))
     a = ap.parse_args(argv)
     try:
         ds = Dataset(data_dir(a.data))
@@ -41,6 +59,23 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(res["summaries"], indent=1))
     elif a.cmd == "export-web":
         print("wrote", export(ds, Path(a.runs), Path(a.out)))
+    elif a.cmd == "run":
+        from .providers import get_provider, ProviderError
+        from .runner import run
+        try:
+            prov = get_provider(a.provider, a.model)
+        except ProviderError as e:
+            print(f"ERROR: {e}", file=sys.stderr)
+            return 2
+        path = run(ds, prov, a.split, a.variant, tuple(a.langs.split(",")), Path(a.out), a.run_by,
+                   Path(a.resume) if a.resume else None)
+        print("wrote", path)
+    elif a.cmd == "pack":
+        from .manual import write_pack
+        print("wrote", write_pack(ds, a.split, tuple(a.langs.split(",")), Path(a.out)))
+    elif a.cmd == "import":
+        from .manual import import_answers
+        print("wrote", import_answers(ds, Path(a.file), a.model, a.run_by, Path(a.out)))
     return 0
 
 
