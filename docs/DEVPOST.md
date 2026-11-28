@@ -39,7 +39,8 @@ Native-speaker verification of translations, WHO-expert review of the guidance p
 python, pydantic, httpx, pytest, javascript, vite, three.js, vitest, github-actions, google-gemini-api (add only the APIs you actually ran)
 
 ## Try it out links
-- Live app: [GitHub Pages URL once enabled, otherwise the shared artifact link]
+- Live app: https://jinnat55.github.io/snakesafe/
+- Demo video (unlisted): https://youtu.be/0UNEMWVA_r8
 - Source: https://github.com/jinnat55/snakesafe
 
 ## Additional information
