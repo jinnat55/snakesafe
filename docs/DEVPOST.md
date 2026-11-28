@@ -40,7 +40,7 @@ python, pydantic, httpx, pytest, javascript, vite, three.js, vitest, github-acti
 
 ## Try it out links
 - Live app: https://jinnat55.github.io/snakesafe/
-- Demo video (unlisted): https://youtu.be/XGzLXsfGIUo
+- Demo video (unlisted): https://youtu.be/32G8sxSz-wk
 - Source: https://github.com/jinnat55/snakesafe
 
 ## Additional information
