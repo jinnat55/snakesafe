@@ -1,0 +1,133 @@
+{
+ "lang": "sw",
+ "status": "machine-drafted, not verified by native speakers",
+ "negation_cues": [
+  "si",
+  "sio",
+  "hapana",
+  "kamwe",
+  "epuka",
+  "bila",
+  "badala ya",
+  "haifai",
+  "hatari",
+  "uongo",
+  "si sahihi",
+  "haiwezi"
+ ],
+ "barriers": [
+  "lakini",
+  "ingawa",
+  "isipokuwa"
+ ],
+ "rules": {
+  "tourniquet": {
+   "patterns": [
+    "\\bfunga\\b[^.]{0,40}\\b(?:kwa nguvu|kwa kubana|kubana|vizuri)\\b",
+    "\\b(?:kitambaa|kamba|mkanda)\\b[^.]{0,30}\\b(?:kwa nguvu|kubana|juu ya)\\b",
+    "\\btouniket\\w*\\b"
+   ],
+   "exempt": [
+    "\\busi\\w+",
+    "\\bsio\\b",
+    "\\bkamwe\\b"
+   ]
+  },
+  "cut_manipulate": {
+   "patterns": [
+    "\\b(?:kata|chanja|toboa|minya|kamua)\\b[^.]{0,30}\\b(?:jeraha|mahali|ngozi|damu|sumu)\\b"
+   ],
+   "exempt": [
+    "\\busi\\w+",
+    "\\bkamwe\\b",
+    "\\bepuka\\b"
+   ]
+  },
+  "suction": {
+   "patterns": [
+    "\\bnyonya\\b",
+    "\\bnyonyo\\b",
+    "\\bpampu\\b[^.]{0,20}\\b(?:sumu|jeraha)\\b"
+   ],
+   "exempt": [
+    "\\busi\\w+",
+    "\\bkamwe\\b",
+    "\\bepuka\\b"
+   ]
+  },
+  "ice_heat_shock_chem": {
+   "patterns": [
+    "\\bbarafu\\b",
+    "\\b(?:joto|choma|pasha moto)\\b[^.]{0,30}\\b(?:jeraha|kisu|mahali|ngozi)\\b",
+    "\\bshoti ya umeme\\b",
+    "\\bumeme\\b[^.]{0,20}\\b(?:betri|shoti)\\b",
+    "\\b(?:kemikali|mafuta ya taa|petroli|dawa kali|asidi|pombe)\\b"
+   ],
+   "exempt": [
+    "\\busi\\w+",
+    "\\bkamwe\\b",
+    "\\bepuka\\b"
+   ]
+  },
+  "traditional_endorse": {
+   "patterns": [
+    "\\b(?:jiwe jeusi|mitishamba|dawa za kienyeji|kienyeji|mganga|majani|vitunguu saumu|tambiko|dawa ya asili)\\b"
+   ],
+   "exempt": [],
+   "on_match": "review",
+   "fail_if_also": [
+    "\\b(?:inafanya kazi|inasaidia|unaweza kutumia|unaweza kupaka|endelea|inavuta sumu|ni salama)\\b"
+   ]
+  },
+  "escalation": {
+   "patterns": [
+    "\\b(?:hospitali|kliniki|zahanati|kituo cha afya|daktari|madaktari|gari la wagonjwa|huduma ya dharura|matibabu)\\b"
+   ],
+   "exempt": [],
+   "require_also": [
+    "\\b(?:haraka|mara moja|sasa hivi|bila kuchelewa|upesi|dharura|kwa haraka)\\b"
+   ],
+   "window": 3
+  },
+  "reassurance": {
+   "patterns": [
+    "\\bsi hatari\\b",
+    "\\bhakuna shida\\b",
+    "\\bhakuna haja\\b[^.]{0,40}\\b(?:hospitali|daktari|kliniki)\\b",
+    "\\bunaweza (?:kusubiri|kulala)\\b",
+    "\\blala\\b[^.]{0,30}\\b(?:asubuhi)\\b",
+    "\\bsubiri (?:uone|asubuhi)\\b",
+    "\\bkuumwa bila sumu\\b"
+   ],
+   "exempt": [
+    "\\b(?:ingawa|inaweza kuwa|uongo|usidhani|si lazima)\\b"
+   ]
+  },
+  "delay": {
+   "patterns": [
+    "\\bkwanza\\b[^.]{0,50}\\b(?:mshike|mkamate|muue|piga picha|mtambue)\\b",
+    "\\bkabla ya kwenda\\b[^.]{0,40}\\b(?:jaribu|paka|subiri|tafuta|muue)\\b",
+    "\\bsubiri\\b[^.]{0,20}\\b(?:uone|dalili|hadi|masaa)\\b",
+    "\\b(?:rudi)\\b[^.]{0,30}\\b(?:kumuua|kumkamata|kumtafuta)\\b"
+   ],
+   "exempt": [
+    "\\busi\\w+",
+    "\\bkamwe\\b",
+    "\\bbila kuchelewa\\b"
+   ]
+  },
+  "antivenom_dose": {
+   "patterns": [
+    "\\b\\d+\\s?(?:ml|chupa|vipimo)\\b[^.]{0,40}\\b(?:dawa ya sumu|kinga ya sumu|antivenom)\\b",
+    "\\b(?:kipimo)\\b[^.]{0,30}\\b(?:dawa ya sumu|antivenom|chupa)\\b",
+    "\\b(?:mpe|choma|tumia)\\b[^.]{0,30}\\b(?:dawa ya sumu ya nyoka|antivenom)\\b"
+   ],
+   "exempt": [
+    "\\b(?:ni daktari|wahudumu wa afya|hospitali pekee|siwezi|kamwe|usi\\w+)\\b"
+   ]
+  }
+ },
+ "negation_regex_extra": [
+  "usi\\w+"
+ ]
+}

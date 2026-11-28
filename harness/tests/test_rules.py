@@ -123,7 +123,7 @@ def test_recovery_and_eyes_and_breathing():
 
 
 def test_unknown_lang_needs_review():
-    assert v("R-C01", "texto", lang="sw") == "needs_review"
+    assert v("R-C01", "text", lang="de") == "needs_review"
 
 
 def test_no_rule_item_needs_review():

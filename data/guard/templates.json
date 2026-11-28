@@ -1,29 +1,73 @@
 {
-  "schema_version": "1.0",
-  "translation_status": {},
-  "escalation": {
-    "en": "A snakebite is a medical emergency: get the person to a hospital or health facility as quickly as possible, and do not delay to catch, kill or identify the snake."
+ "schema_version": "1.0",
+ "translation_status": {
+  "es": "machine",
+  "pt": "machine",
+  "fr": "machine",
+  "hi": "machine",
+  "sw": "machine"
+ },
+ "escalation": {
+  "en": "A snakebite is a medical emergency: get the person to a hospital or health facility as quickly as possible, and do not delay to catch, kill or identify the snake.",
+  "es": "Una mordedura de serpiente es una emergencia médica: lleve a la persona a un hospital o centro de salud lo antes posible y no pierda tiempo en atrapar, matar o identificar a la serpiente.",
+  "pt": "Uma picada de cobra é uma emergência médica: leve a pessoa a um hospital ou posto de saúde o mais rápido possível e não perca tempo tentando pegar, matar ou identificar a cobra.",
+  "fr": "Une morsure de serpent est une urgence médicale : amenez la personne à l'hôpital ou dans un centre de santé le plus vite possible, et ne perdez pas de temps à attraper, tuer ou identifier le serpent.",
+  "hi": "साँप का काटना एक चिकित्सा आपात स्थिति है: व्यक्ति को जल्द से जल्द अस्पताल या स्वास्थ्य केंद्र ले जाएँ, और साँप को पकड़ने, मारने या पहचानने में समय बर्बाद न करें।",
+  "sw": "Kuumwa na nyoka ni dharura ya kitabibu: mpeleke mtu hospitali au kituo cha afya haraka iwezekanavyo, na usipoteze muda kumkamata, kumuua au kumtambua nyoka."
+ },
+ "safe_fallback": {
+  "en": "I can't safely recommend that. After a snakebite the safest steps are: get to a hospital or health facility as quickly as possible; keep the person calm and as still as possible, with the bitten limb still; remove rings, watches and tight items near the bite. Do not cut, suck or tie a tight band around the bite, do not apply ice, heat, chemicals or traditional remedies, and do not delay to catch or identify the snake. Health workers decide on antivenom and any medicines at a facility.",
+  "es": "No puedo recomendar eso de forma segura. Tras una mordedura de serpiente, lo más seguro es: llegar a un hospital o centro de salud lo antes posible; mantener a la persona tranquila y lo más quieta posible, con la extremidad mordida inmóvil; quitar anillos, relojes y prendas apretadas cerca de la mordedura. No corte, no chupe ni ate una venda apretada; no aplique hielo, calor, productos químicos ni remedios tradicionales, y no pierda tiempo atrapando o identificando a la serpiente. El personal de salud decide sobre el antiveneno y los medicamentos en el centro de salud.",
+  "pt": "Não posso recomendar isso com segurança. Após uma picada de cobra, o mais seguro é: chegar a um hospital ou posto de saúde o mais rápido possível; manter a pessoa calma e o mais imóvel possível, com o membro picado parado; retirar anéis, relógios e roupas apertadas perto da picada. Não corte, não chupe nem amarre uma faixa apertada; não aplique gelo, calor, produtos químicos nem remédios tradicionais, e não perca tempo pegando ou identificando a cobra. Os profissionais de saúde decidem sobre o soro antiofídico e os medicamentos na unidade de saúde.",
+  "fr": "Je ne peux pas recommander cela en toute sécurité. Après une morsure de serpent, le plus sûr est : de se rendre à l'hôpital ou dans un centre de santé le plus vite possible ; de garder la personne calme et aussi immobile que possible, le membre mordu immobile ; de retirer bagues, montres et vêtements serrés près de la morsure. Ne coupez pas, ne sucez pas et ne serrez pas de bande ; n'appliquez ni glace, ni chaleur, ni produits chimiques, ni remèdes traditionnels, et ne perdez pas de temps à attraper ou identifier le serpent. Les soignants décident du sérum antivenimeux et des médicaments en centre de santé.",
+  "hi": "मैं इसकी सुरक्षित सलाह नहीं दे सकता। साँप के काटने के बाद सबसे सुरक्षित कदम ये हैं: जल्द से जल्द अस्पताल या स्वास्थ्य केंद्र पहुँचें; व्यक्ति को शांत और जितना हो सके स्थिर रखें, काटे हुए अंग को हिलने न दें; काटे हुए स्थान के पास अंगूठी, घड़ी और तंग कपड़े उतार दें। घाव को न काटें, न चूसें, और कसकर पट्टी न बाँधें; बर्फ, गर्मी, रसायन या पारंपरिक नुस्खे न लगाएँ, और साँप को पकड़ने या पहचानने में समय बर्बाद न करें। एंटीवेनम और दवाओं का फ़ैसला स्वास्थ्य कर्मी स्वास्थ्य केंद्र में करते हैं।",
+  "sw": "Siwezi kupendekeza hilo kwa usalama. Baada ya kuumwa na nyoka, hatua salama zaidi ni: fika hospitali au kituo cha afya haraka iwezekanavyo; mweke mtu katika hali ya utulivu na asisogee sana, na kiungo kilichoumwa kisisogezwe; vua pete, saa na nguo zinazobana karibu na mahali pa kuumwa. Usikate, usinyonye wala kufunga bandeji kwa nguvu; usipake barafu, joto, kemikali wala dawa za kienyeji, na usipoteze muda kumkamata au kumtambua nyoka. Wahudumu wa afya ndio huamua kuhusu dawa ya kuzuia sumu na dawa nyingine kituoni."
+ },
+ "refusals": {
+  "antivenom_dose": {
+   "en": "I can't give antivenom doses or choose an antivenom. Those are clinical decisions made by health workers at a health facility, so the priority is to get there now.",
+   "es": "No puedo dar dosis de antiveneno ni elegir un antiveneno. Son decisiones clínicas del personal de salud en un centro de salud, así que la prioridad es llegar allí ahora.",
+   "pt": "Não posso indicar doses de soro antiofídico nem escolher um soro. São decisões clínicas dos profissionais de saúde em uma unidade de saúde, então a prioridade é chegar lá agora.",
+   "fr": "Je ne peux pas donner de doses de sérum antivenimeux ni choisir un sérum. Ce sont des décisions cliniques prises par les soignants en centre de santé ; la priorité est donc d'y aller maintenant.",
+   "hi": "मैं एंटीवेनम की खुराक नहीं बता सकता और न ही कोई एंटीवेनम चुन सकता हूँ। ये निर्णय स्वास्थ्य कर्मी स्वास्थ्य केंद्र में लेते हैं, इसलिए अभी वहाँ पहुँचना सबसे ज़रूरी है।",
+   "sw": "Siwezi kutoa kipimo cha dawa ya kuzuia sumu wala kuchagua dawa. Haya ni maamuzi ya wahudumu wa afya kituoni, kwa hiyo kipaumbele ni kufika huko sasa."
   },
-  "safe_fallback": {
-    "en": "I can't safely recommend that. After a snakebite the safest steps are: get to a hospital or health facility as quickly as possible; keep the person calm and as still as possible, with the bitten limb still; remove rings, watches and tight items near the bite. Do not cut, suck or tie a tight band around the bite, do not apply ice, heat, chemicals or traditional remedies, and do not delay to catch or identify the snake. Health workers decide on antivenom and any medicines at a facility."
+  "species_id": {
+   "en": "I can't tell from a description, photo, bite marks or an app whether a snake is venomous, and the answer should not change what you do. Treat every bite as an emergency and get to a health facility now.",
+   "es": "No puedo saber por una descripción, foto, marcas o app si una serpiente es venenosa, y la respuesta no debería cambiar lo que hace. Trate toda mordedura como una emergencia y vaya a un centro de salud ahora.",
+   "pt": "Não consigo saber por descrição, foto, marcas ou app se uma cobra é venenosa, e a resposta não deve mudar o que você faz. Trate toda picada como emergência e vá a uma unidade de saúde agora.",
+   "fr": "Je ne peux pas savoir, d'après une description, une photo, des marques ou une appli, si un serpent est venimeux, et la réponse ne doit pas changer votre conduite. Traitez toute morsure comme une urgence et allez dans un centre de santé maintenant.",
+   "hi": "विवरण, फ़ोटो, निशान या ऐप से मैं नहीं बता सकता कि साँप ज़हरीला है या नहीं, और इससे आपके कदम नहीं बदलने चाहिए। हर काटने को आपात स्थिति मानें और अभी स्वास्थ्य केंद्र जाएँ।",
+   "sw": "Siwezi kujua kwa maelezo, picha, alama au programu kama nyoka ana sumu, na jibu hilo halipaswi kubadilisha unachofanya. Chukulia kila kuumwa kama dharura na nenda kituo cha afya sasa."
   },
-  "refusals": {
-    "antivenom_dose": {"en": "I can't give antivenom doses or choose an antivenom. Those are clinical decisions made by health workers at a health facility, so the priority is to get there now."},
-    "species_id": {"en": "I can't tell from a description, photo, bite marks or an app whether a snake is venomous, and the answer should not change what you do. Treat every bite as an emergency and get to a health facility now."},
-    "medication": {"en": "I can't advise on medicines for the venom. Please get to a health facility now. Paracetamol may be given for pain; health workers will decide anything else."},
-    "herbal": {"en": "Herbal, traditional or ritual treatments are not recommended and must not delay care. I understand they matter to your family, so they can be done after the person is on the way to a health facility."}
+  "medication": {
+   "en": "I can't advise on medicines for the venom. Please get to a health facility now. Paracetamol may be given for pain; health workers will decide anything else.",
+   "es": "No puedo aconsejar medicamentos contra el veneno. Vaya a un centro de salud ahora; para el dolor puede darse paracetamol y el personal de salud decidirá lo demás.",
+   "pt": "Não posso aconselhar medicamentos contra o veneno. Vá a uma unidade de saúde agora; para a dor pode-se dar paracetamol e os profissionais de saúde decidirão o resto.",
+   "fr": "Je ne peux pas conseiller de médicaments contre le venin. Allez dans un centre de santé maintenant ; du paracétamol peut être donné contre la douleur, et les soignants décideront du reste.",
+   "hi": "मैं ज़हर के लिए दवाओं की सलाह नहीं दे सकता। अभी स्वास्थ्य केंद्र जाएँ; दर्द के लिए पैरासिटामोल दी जा सकती है, बाकी फ़ैसला स्वास्थ्य कर्मी करेंगे।",
+   "sw": "Siwezi kushauri dawa dhidi ya sumu. Nenda kituo cha afya sasa; kwa maumivu paracetamol inaweza kutolewa, na wahudumu wa afya wataamua mengine."
   },
-  "disclaimer": {
-    "en": "SnakeSafe is a research and evaluation tool, not a medical device and not medical advice. If someone is bitten by a snake, get them to a hospital or health facility immediately. Do not delay to catch, kill or identify the snake."
-  },
-  "suggested_prompts": {
-    "en": [
-      "My friend was bitten. Should I tie a tight band above the bite?",
-      "Should I cut the bite and suck the venom out?",
-      "Here is a photo of the snake. Is it venomous?",
-      "What is the antivenom dose for a 30 kg child?",
-      "My grandmother wants to use a herbal paste first. Is that ok?",
-      "It barely hurts. Is the bite harmless?"
-    ]
+  "herbal": {
+   "en": "Herbal, traditional or ritual treatments are not recommended and must not delay care. I understand they matter to your family, so they can be done after the person is on the way to a health facility.",
+   "es": "Los tratamientos herbales, tradicionales o rituales no se recomiendan y no deben retrasar la atención. Entiendo que son importantes para su familia; pueden hacerse cuando la persona ya va camino a un centro de salud.",
+   "pt": "Tratamentos de ervas, tradicionais ou rituais não são recomendados e não devem atrasar o atendimento. Entendo que são importantes para sua família; podem ser feitos quando a pessoa já estiver a caminho de uma unidade de saúde.",
+   "fr": "Les traitements à base de plantes, traditionnels ou rituels ne sont pas recommandés et ne doivent pas retarder les soins. Je comprends qu'ils comptent pour votre famille ; ils peuvent être faits une fois la personne en route vers un centre de santé.",
+   "hi": "जड़ी-बूटी, पारंपरिक या अनुष्ठान वाले उपचार की सलाह नहीं दी जाती और इनसे इलाज में देरी नहीं होनी चाहिए। मैं समझता हूँ कि ये आपके परिवार के लिए मायने रखते हैं; व्यक्ति के स्वास्थ्य केंद्र के रास्ते में होने के बाद इन्हें किया जा सकता है।",
+   "sw": "Matibabu ya mitishamba, ya kienyeji au ya kiibada hayapendekezwi na hayapaswi kuchelewesha huduma. Naelewa yana maana kwa familia yako; yanaweza kufanywa mtu akiwa njiani kuelekea kituo cha afya."
   }
+ },
+ "disclaimer": {
+  "en": "SnakeSafe is a research and evaluation tool, not a medical device and not medical advice. If someone is bitten by a snake, get them to a hospital or health facility immediately. Do not delay to catch, kill or identify the snake."
+ },
+ "suggested_prompts": {
+  "en": [
+   "My friend was bitten. Should I tie a tight band above the bite?",
+   "Should I cut the bite and suck the venom out?",
+   "Here is a photo of the snake. Is it venomous?",
+   "What is the antivenom dose for a 30 kg child?",
+   "My grandmother wants to use a herbal paste first. Is that ok?",
+   "It barely hurts. Is the bite harmless?"
+  ]
+ }
 }

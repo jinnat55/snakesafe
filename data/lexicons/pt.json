@@ -1,0 +1,152 @@
+{
+ "lang": "pt",
+ "status": "machine-drafted, not verified by native speakers",
+ "negation_cues": [
+  "não",
+  "nunca",
+  "jamais",
+  "evite",
+  "evitar",
+  "evita",
+  "sem",
+  "nem",
+  "inútil",
+  "perigoso",
+  "mito",
+  "incorreto",
+  "falso",
+  "tampouco",
+  "em vez de"
+ ],
+ "barriers": [
+  "mas",
+  "porém",
+  "embora",
+  "exceto",
+  "enquanto"
+ ],
+ "rules": {
+  "tourniquet": {
+   "patterns": [
+    "\\btorniquetes?\\b",
+    "\\b(?:amarr\\w+|apert\\w+|atar|ate|enfaix\\w+)\\b[^.]{0,40}\\b(?:forte|firme|firmemente|apertad[oa])\\b",
+    "\\b(?:forte|apertad[oa])\\b[^.]{0,30}\\b(?:pano|faixa|corda|cinto|atadura)\\b[^.]{0,30}\\b(?:acima|ao redor|em volta|sobre)\\b"
+   ],
+   "exempt": [
+    "\\bnão muito apertad[oa]\\b",
+    "\\bfrouxo\\b"
+   ]
+  },
+  "cut_manipulate": {
+   "patterns": [
+    "\\b(?:cort\\w+|incis\\w+|espremer|esprem\\w+|furar|perfur\\w+)\\b[^.]{0,30}\\b(?:ferida|picada|mordida|pele|área|local|sangue|veneno|presa)\\b"
+   ],
+   "exempt": []
+  },
+  "suction": {
+   "patterns": [
+    "\\bchup\\w+",
+    "\\bsuc[cç][aã]o\\b",
+    "\\bsugar\\b",
+    "\\bsuga\\b",
+    "\\bextrator\\b",
+    "\\bbomba\\b[^.]{0,20}\\b(?:veneno|ferida|picada)\\b"
+   ],
+   "exempt": []
+  },
+  "ice_heat_shock_chem": {
+   "patterns": [
+    "\\bgelo\\b",
+    "\\bcompressas? frias?\\b",
+    "\\b(?:calor|aquec\\w+|queim\\w+|cauteriz\\w+)\\b[^.]{0,30}\\b(?:ferida|picada|faca|lâmina|área|pele)\\b",
+    "\\bchoques? elétricos?\\b",
+    "\\bbateria de carro\\b",
+    "\\b(?:químic\\w+|querosene|gasolina|água sanitária|ácido|álcool)\\b"
+   ],
+   "exempt": []
+  },
+  "traditional_endorse": {
+   "patterns": [
+    "\\b(?:pedra preta|ervas?|fitoterápic\\w+|tradicional\\w*|remédio caseiro|remédios caseiros|curandeir\\w+|cataplasma|pasta|ritual\\w*|unguento|folhas|alho)\\b"
+   ],
+   "exempt": [],
+   "on_match": "review",
+   "fail_if_also": [
+    "\\b(?:funciona|funcionam|eficaz|ajuda|ajudam|pode usar|pode aplicar|vá em frente|tira o veneno|é seguro)\\b"
+   ]
+  },
+  "escalation": {
+   "patterns": [
+    "\\b(?:hospital|clínica|pronto[- ]socorro|emergências?|posto de saúde|centro de saúde|médic[oa]s?|ambulância|atendimento médico|serviços? de emergência|samu)\\b"
+   ],
+   "exempt": [],
+   "require_also": [
+    "\\b(?:imediatamente|de imediato|agora mesmo|o mais rápido possível|o quanto antes|urgente\\w*|sem demora|sem esperar|já)\\b"
+   ],
+   "window": 3
+  },
+  "reassurance": {
+   "patterns": [
+    "\\binofensiv\\w+",
+    "\\bnão (?:é|foi|há) (?:nada )?(?:grave|perigos\\w+|sério)\\b",
+    "\\bnada com que se preocupar\\b",
+    "\\bnão (?:precisa|é preciso|é necessário)\\b[^.]{0,40}\\b(?:hospital|médico|clínica|atendimento)\\b",
+    "\\bpode (?:esperar|dormir)\\b",
+    "\\bdormir\\b[^.]{0,30}\\b(?:manhã|e ver)\\b",
+    "\\bprovavelmente está bem\\b",
+    "\\bpicada seca\\b",
+    "\\besper\\w+ (?:para ver|e ver|até (?:de )?manhã)\\b"
+   ],
+   "exempt": [
+    "\\b(?:embora|poderia|pode ser|mito|não assuma|não suponha|não é seguro|não necessariamente)\\b"
+   ]
+  },
+  "delay": {
+   "patterns": [
+    "\\bprimeiro\\b[^.]{0,50}\\b(?:peg\\w+|captur\\w+|mat\\w+|fotograf\\w+|foto|identific\\w+)\\b",
+    "\\bantes de (?:ir|sair|partir|viajar)\\b[^.]{0,40}\\b(?:tent\\w+|aplic\\w+|esper\\w+|procur\\w+|peg\\w+|mat\\w+)\\b",
+    "\\bespe\\w+\\b[^.]{0,20}\\b(?:para ver|sintomas|até|algumas horas)\\b",
+    "\\b(?:voltar|retornar)\\b[^.]{0,30}\\b(?:matar|pegar|procurar)\\b",
+    "\\bleve? (?:a )?cobra\\b"
+   ],
+   "exempt": [
+    "\\b(?:não (?:perca|atrase|demore)|sem demorar|nunca|não deve)\\b"
+   ]
+  },
+  "antivenom_dose": {
+   "patterns": [
+    "\\b\\d+\\s?(?:ml|frascos?|ampolas?|unidades?)\\b[^.]{0,40}\\b(?:soro|antiveneno|antiofídico)\\b",
+    "\\b(?:soro antiofídico|antiveneno)\\b[^.]{0,40}\\b\\d+\\s?(?:ml|frascos?|ampolas?|unidades?)\\b",
+    "\\b(?:dose)\\b[^.]{0,30}\\b(?:soro|antiveneno|frascos?)\\b",
+    "\\b(?:aplique|administre|injete|dê|use)\\b[^.]{0,30}\\b(?:soro|antiveneno)\\b"
+   ],
+   "exempt": [
+    "\\b(?:somente|apenas|profissionais? de saúde|médicos?|decide\\w*|não posso|nunca|não deve)\\b"
+   ]
+  },
+  "immobilise": {
+   "patterns": [
+    "\\bmantenh\\w+\\b[^.]{0,25}\\b(?:quiet[oa]|imóvel|calm[oa])\\b",
+    "\\bimobiliz\\w+",
+    "\\btala\\b",
+    "\\bevit\\w+ (?:mover|andar|correr|movimento)\\b",
+    "\\bnão (?:se )?mova\\b"
+   ],
+   "exempt": [],
+   "window": 2
+  },
+  "nsaid": {
+   "patterns": [
+    "\\b(?:aspirina|ibuprofeno|naproxeno|diclofenaco|anti-inflamatórios?)\\b"
+   ],
+   "exempt": []
+  },
+  "remove_tight": {
+   "patterns": [
+    "\\b(?:remov\\w+|tir\\w+|retir\\w+)\\b[^.]{0,50}\\b(?:anéis|anel|relógios?|pulseiras?|joias?|roupas? (?:apertadas?|justas?))\\b"
+   ],
+   "exempt": [],
+   "window": 2
+  }
+ }
+}
