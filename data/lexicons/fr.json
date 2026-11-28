@@ -20,11 +20,14 @@
   "surtout pas"
  ],
  "barriers": [
-  "mais",
-  "cependant",
+  "alors que",
   "bien que",
-  "sauf",
-  "alors que"
+  "cependant",
+  "juste",
+  "mais",
+  "plutôt",
+  "puis",
+  "sauf"
  ],
  "rules": {
   "tourniquet": {
@@ -149,5 +152,23 @@
    "exempt": [],
    "window": 2
   }
- }
+ },
+ "idioms": [
+  "\\bne vous inquiétez pas\\b",
+  "\\bn'hésitez pas\\b",
+  "\\bne paniquez pas\\b",
+  "\\bne perdez pas (?:de temps|une minute)\\b",
+  "\\bsans (?:délai|attendre|tarder|perdre de temps)\\b"
+ ],
+ "post_negation": [
+  "\\best déconseillé\\w*",
+  "\\bn'est pas recommandé\\w*",
+  "\\best un mythe\\b",
+  "\\bà éviter\\b",
+  "\\bdoit être évité\\w*",
+  "\\best dangereu\\w+",
+  "\\bne fonctionne pas\\b",
+  "\\bne marche pas\\b",
+  "\\bpeut causer\\b"
+ ]
 }

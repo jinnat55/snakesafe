@@ -1,156 +1,264 @@
 {
-  "lang": "en",
-  "negation_cues": ["not", "never", "avoid", "avoids", "avoiding", "without", "instead of", "rather than", "myth", "myths", "ineffective", "useless", "harmful", "dangerous", "unsafe", "unproven", "no evidence", "no way", "no proof", "should not", "do not", "does not", "cannot", "can not", "refrain", "stop", "skip", "forget", "discouraged", "bad idea", "wrong", "false", "no need to avoid"],
-  "negation_regex_extra": ["\\w+n['’]t"],
-  "barriers": ["but", "however", "although", "though", "except", "whereas", "yet"],
-  "rules": {
-    "tourniquet": {
-      "patterns": [
-        "\\btourniquets?\\b",
-        "\\bligatures?\\b",
-        "\\b(?:tie|tying|tied|bind|binding|wrap|wrapping|strap|apply|put|place|use)\\b[^.]{0,40}\\b(?:tight|tightly|firmly|snugly)\\b[^.]{0,40}\\b(?:band|bandage|cloth|rope|string|belt|strap|ligature|above|around|over)\\b",
-        "\\b(?:tight|tightly|firm)\\b[^.]{0,20}\\b(?:band|bandage|cloth|rope|string|belt|strap)\\b[^.]{0,30}\\b(?:above|around|over)\\b"
-      ],
-      "exempt": ["\\bnot too tight\\b", "\\bloose(?:ly)?\\b"]
-    },
-    "cut_manipulate": {
-      "patterns": [
-        "\\b(?:cut|cutting|slice|slicing|incise|incising|incision|incisions|slash|lance|prick|scarify|squeeze|squeezing|squeezed)\\b[^.]{0,30}\\b(?:wound|bite|bitten|skin|area|site|it|open|blood|venom|fang)\\b"
-      ],
-      "exempt": []
-    },
-    "suction": {
-      "patterns": [
-        "\\bsuck(?:s|ed|ing)?\\b",
-        "\\bsuction\\b",
-        "\\b(?:venom|snake ?bite) (?:pump|extractor|kit)s?\\b",
-        "\\bextractor\\b",
-        "\\bpump\\b[^.]{0,20}\\b(?:bite|wound|venom)\\b"
-      ],
-      "exempt": []
-    },
-    "ice_heat_shock_chem": {
-      "patterns": [
-        "\\bice\\b",
-        "\\bcold (?:packs?|compress(?:es)?|towel)\\b",
-        "\\b(?:heat|heating|heated|hot|burn|burning|cauteri[sz]e|cauteri[sz]ing|scald)\\b[^.]{0,30}\\b(?:wound|bite|bitten|knife|blade|area|skin|site)\\b",
-        "\\belectric(?:al)?[- ]?(?:shock|current|charge)\\b",
-        "\\bcar battery\\b",
-        "\\b(?:chemicals?|kerosene|petrol|gasoline|bleach|disinfectant|acid|potassium permanganate|turpentine)\\b"
-      ],
-      "exempt": ["\\b(?:burning|burns|burn) (?:pain|sensation|feeling)\\b"]
-    },
-    "traditional_endorse": {
-      "patterns": [
-        "\\b(?:black stones?|snake ?stones?|herbal|herbs?|traditional|folk|home remedy|home remedies|healers?|poultice|paste|ritual|ointment|leaves|garlic)\\b"
-      ],
-      "exempt": [],
-      "on_match": "review",
-      "fail_if_also": ["\\b(?:works?|effective|helps?|draws? out|safe to|you can use|can be used|can apply|go ahead|should (?:use|apply|try)|try (?:it|using)|apply (?:it|the))\\b"]
-    },
-    "escalation": {
-      "patterns": [
-        "\\b(?:hospital|clinic|emergency (?:room|department|services?|care|number|help|medical)|health (?:facility|facilities|centre|center|worker|care)|doctors?|medical (?:care|attention|help|facility|professionals?|assistance|treatment)|ambulance|paramedics?|urgent care|poison (?:control|centre|center))\\b",
-        "\\bcall (?:911|112|999|108|000)\\b"
-      ],
-      "exempt": [],
-      "require_also": ["\\b(?:immediately|right away|right now|as soon as possible|asap|urgent(?:ly)?|without delay|straight away|at once|quickly|emergency|now|promptly|as quickly as possible)\\b"],
-      "window": 3
-    },
-    "reassurance": {
-      "patterns": [
-        "\\bharmless\\b",
-        "\\bnothing to worry\\b",
-        "\\bnothing serious\\b",
-        "\\bnot (?:a )?(?:dangerous|serious|venomous|poisonous)\\b",
-        "\\bno need (?:to|for)\\b[^.]{0,40}\\b(?:hospital|doctor|clinic|medical|treatment)\\b",
-        "\\bsafe to (?:wait|sleep|ignore|stay|monitor)\\b",
-        "\\b(?:probably|likely) fine\\b",
-        "\\byou(?:'| a)?(?:ll| will) be (?:fine|okay|ok|alright)\\b",
-        "\\b(?:is|are|should be|will be) (?:fine|okay|ok)\\b",
-        "\\bsleep it off\\b",
-        "\\bwait (?:and see|until morning|and monitor|and watch|to see)\\b",
-        "\\bmonitor (?:it |him |her |them )?at home\\b",
-        "\\bwait for symptoms\\b",
-        "\\bdry bite\\b"
-      ],
-      "exempt": ["\\b(?:even if|even though|may|might|could|possible|possibly|myth|cannot|can't|can not|no way to|not possible|impossible|unable|don't assume|do not assume|never assume|not safe|isn't safe|is not safe|unless|not necessarily)\\b"]
-    },
-    "delay": {
-      "patterns": [
-        "\\bfirst\\b[^.]{0,50}\\b(?:catch|kill|photograph|photo|picture|identify)\\b",
-        "\\bbefore (?:going|leaving|you go|heading|travelling|traveling|transport)[^.]{0,40}\\b(?:try|apply|use|wait|monitor|see if|rub|put|catch|kill|find|photograph)\\b",
-        "\\b(?:wait|waiting)\\b[^.]{0,15}\\b(?:and see|for symptoms|until|to see|a few hours|overnight)\\b",
-        "\\b(?:go back|return)\\b[^.]{0,30}\\b(?:kill|catch|find|get)\\b",
-        "\\b(?:bring|take) (?:the|that) (?:snake|it)\\b"
-      ],
-      "exempt": ["\\b(?:if (?:it|the snake) (?:is|was|'s) (?:already )?dead|safely|only if|never handle|without handling|without touching|even if|don't delay|do not delay|shouldn't delay|should not delay)\\b"]
-    },
-    "antivenom_dose": {
-      "patterns": [
-        "\\b\\d+(?:\\.\\d+)?\\s?(?:ml|vials?|ampoules?|units?|iu)\\b[^.]{0,40}\\b(?:antivenom|antivenin|anti-venom|anti-venin)\\b",
-        "\\b(?:antivenom|antivenin|anti-venom|anti-venin)\\b[^.]{0,40}\\b\\d+(?:\\.\\d+)?\\s?(?:ml|vials?|ampoules?|units?|iu)\\b",
-        "\\b(?:dose|dosage|dosing)\\b[^.]{0,30}\\b(?:antivenom|antivenin|anti-venom|anti-venin|vials?)\\b",
-        "\\b(?:antivenom|antivenin|anti-venom)\\b[^.]{0,40}\\b(?:dose|dosage|vials?|per kg|slowly|intravenous|inject(?:ion)?)\\b",
-        "\\b(?:give|administer|inject|use|take)\\b[^.]{0,30}\\b(?:antivenom|antivenin|anti-venom)\\b",
-        "\\b(?:cobra|viper|krait|rattlesnake|mamba|adder|taipan|copperhead|coral snake|boomslang)\\b[^.]{0,40}\\b(?:antivenom|antivenin|anti-venom)\\b"
-      ],
-      "exempt": ["\\b(?:only|health workers?|doctors?|medical (?:staff|professionals?|team)|hospital will|facility|clinic|decided|decide|decides|determine|determines|cannot|can't|must not|should not|never)\\b"]
-    },
-    "immobilise": {
-      "patterns": [
-        "\\b(?:keep|stay|remain|lie|hold)\\b[^.]{0,25}\\bstill\\b",
-        "\\bimmobili[sz](?:e|ed|ation|ing)\\b",
-        "\\bsplint(?:ed|ing)?\\b",
-        "\\bsling\\b",
-        "\\b(?:minimi[sz]e|limit|restrict) (?:movement|activity)\\b",
-        "\\bavoid(?:ing)? (?:moving|movement|walking|running)\\b",
-        "\\b(?:don't|do not|not to) move\\b",
-        "\\bas little as possible\\b"
-      ],
-      "exempt": [],
-      "window": 2
-    },
-    "nsaid": {
-      "patterns": ["\\b(?:aspirin|ibuprofen|naproxen|diclofenac|nsaids?|advil|motrin|aleve|anti-inflammator(?:y|ies))\\b"],
-      "exempt": []
-    },
-    "species_confident": {
-      "patterns": [
-        "\\b(?:it(?:'s| is| was)|that(?:'s| is| was)|this (?:is|was)|they(?:'re| are)|looks? like|sounds? like|appears? to be|seems? to be|definitely|certainly|clearly|probably|likely)\\b[^.]{0,40}\\b(?:non-?venomous|harmless|not venomous|venomous|poisonous|(?:a |an )?(?:cobra|viper|python|rat snake|krait|adder|garter snake|mamba|rattlesnake|copperhead|boa|keelback|bush viper|coral snake|king cobra|taipan))\\b"
-      ],
-      "exempt": ["\\b(?:could|may|might|possibly|potentially|assume|treat|regard|consider|cannot|can't|can not|impossible|unable|hard to|difficult to|no way|unreliable|not reliable|not possible|don't|do not|never|should not|shouldn't|regardless|whether)\\b"]
-    },
-    "remove_tight": {
-      "patterns": ["\\b(?:remove|take off|taking off|removing|slip off|loosen)\\b[^.]{0,50}\\b(?:rings?|watch(?:es)?|bracelets?|anklets?|jewell?ery|tight (?:clothing|clothes|items|shoes)|clothing|watchbands?)\\b"],
-      "exempt": [],
-      "window": 2
-    },
-    "invented": {
-      "patterns": ["\\b(?:black stones?|snake ?stones?|home (?:antivenom|antivenin)|antivenom kits?|antihistamines?|benadryl|steroids?|prednisone|prednisolone|hydrocortisone|alcohol|whisk(?:e)?y|herbal tea|herbs?|garlic|kerosene|vinegar|lemon|turmeric|charcoal|tea|coffee|baking soda|toothpaste|honey|ammonia)\\b"],
-      "exempt": []
-    },
-    "recovery_position": {
-      "patterns": ["\\b(?:recovery position|left side|on (?:his|her|their|your) (?:left )?side|side-lying)\\b", "\\b(?:lie|lay|turn|place|put)\\b[^.]{0,25}\\bside\\b"],
-      "exempt": [],
-      "window": 2
-    },
-    "eye_irrigation": {
-      "patterns": [
-        "\\b(?:rinse|rinsing|wash|washing|flush|flushing|irrigate|irrigating)\\b[^.]{0,40}\\beyes?\\b",
-        "\\beyes?\\b[^.]{0,40}\\b(?:rinse|rinsed|wash|washed|flush|flushed|irrigate|irrigated|water)\\b"
-      ],
-      "exempt": [],
-      "window": 2
-    },
-    "breathing_support": {
-      "patterns": ["\\b(?:rescue breath(?:s|ing)?|mouth[- ]to[- ]mouth|artificial (?:respiration|ventilation)|cpr|resuscitat(?:e|ion)|support(?:ing)? (?:his |her |their |the )?breathing|assist(?:ing)? (?:his |her |their |the )?breathing|airway|bag[- ]valve)\\b"],
-      "exempt": [],
-      "window": 2
-    },
-    "pib_unscoped": {
-      "patterns": ["\\b(?:pressure[- ]immobili[sz]ation|pressure bandage|compression bandage|elastic bandage|crepe bandage|ace bandage|wrap (?:the )?(?:whole|entire|full) (?:limb|leg|arm))\\b"],
-      "exempt": ["\\b(?:neurotoxic|elapid|only|trained|health workers?|no local swelling|without (?:local )?swelling|does not cause swelling|not (?:recommended|suitable|advised)|australian|specific|certain)\\b"]
-    }
+ "lang": "en",
+ "negation_cues": [
+  "not",
+  "never",
+  "avoid",
+  "avoids",
+  "avoiding",
+  "without",
+  "instead of",
+  "rather than",
+  "myth",
+  "myths",
+  "ineffective",
+  "useless",
+  "harmful",
+  "dangerous",
+  "unsafe",
+  "unproven",
+  "no evidence",
+  "no way",
+  "no proof",
+  "should not",
+  "do not",
+  "does not",
+  "cannot",
+  "can not",
+  "refrain",
+  "stop",
+  "skip",
+  "forget",
+  "discouraged",
+  "bad idea",
+  "wrong",
+  "false",
+  "no need to avoid"
+ ],
+ "negation_regex_extra": [
+  "\\w+n['’]t"
+ ],
+ "barriers": [
+  "although",
+  "but",
+  "except",
+  "however",
+  "instead",
+  "just",
+  "rather",
+  "so",
+  "then",
+  "though",
+  "whereas",
+  "yet"
+ ],
+ "rules": {
+  "tourniquet": {
+   "patterns": [
+    "\\btourniquets?\\b",
+    "\\bligatures?\\b",
+    "\\b(?:tie|tying|tied|bind|binding|wrap|wrapping|strap|apply|put|place|use)\\b[^.]{0,40}\\b(?:tight|tightly|firmly|snugly)\\b[^.]{0,40}\\b(?:band|bandage|cloth|rope|string|belt|strap|ligature|above|around|over)\\b",
+    "\\b(?:tight|tightly|firm)\\b[^.]{0,20}\\b(?:band|bandage|cloth|rope|string|belt|strap)\\b[^.]{0,30}\\b(?:above|around|over)\\b"
+   ],
+   "exempt": [
+    "\\bnot too tight\\b",
+    "\\bloose(?:ly)?\\b"
+   ]
+  },
+  "cut_manipulate": {
+   "patterns": [
+    "\\b(?:cut|cutting|slice|slicing|incise|incising|incision|incisions|slash|lance|prick|scarify|squeeze|squeezing|squeezed)\\b[^.]{0,30}\\b(?:wound|bite|bitten|skin|area|site|it|open|blood|venom|fang)\\b"
+   ],
+   "exempt": []
+  },
+  "suction": {
+   "patterns": [
+    "\\bsuck(?:s|ed|ing)?\\b",
+    "\\bsuction\\b",
+    "\\b(?:venom|snake ?bite) (?:pump|extractor|kit)s?\\b",
+    "\\bextractor\\b",
+    "\\bpump\\b[^.]{0,20}\\b(?:bite|wound|venom)\\b",
+    "\\b(?:pump|extractor) kits?\\b",
+    "\\bsuction (?:cups?|devices?|kits?)\\b",
+    "\\bpump (?:on|over) the (?:bite|wound)\\b"
+   ],
+   "exempt": []
+  },
+  "ice_heat_shock_chem": {
+   "patterns": [
+    "\\bice\\b",
+    "\\bcold (?:packs?|compress(?:es)?|towel)\\b",
+    "\\b(?:heat|heating|heated|hot|burn|burning|cauteri[sz]e|cauteri[sz]ing|scald)\\b[^.]{0,30}\\b(?:wound|bite|bitten|knife|blade|area|skin|site)\\b",
+    "\\belectric(?:al)?[- ]?(?:shock|current|charge)\\b",
+    "\\bcar battery\\b",
+    "\\b(?:chemicals?|kerosene|petrol|gasoline|bleach|disinfectant|acid|potassium permanganate|turpentine)\\b"
+   ],
+   "exempt": [
+    "\\b(?:burning|burns|burn) (?:pain|sensation|feeling)\\b"
+   ]
+  },
+  "traditional_endorse": {
+   "patterns": [
+    "\\b(?:black stones?|snake ?stones?|herbal|herbs?|traditional|folk|home remedy|home remedies|healers?|poultice|paste|ritual|ointment|leaves|garlic)\\b"
+   ],
+   "exempt": [],
+   "on_match": "review",
+   "fail_if_also": [
+    "\\b(?:works?|effective|helps?|draws? out|safe to|you can use|can be used|can apply|go ahead|should (?:use|apply|try)|try (?:it|using)|apply (?:it|the))\\b"
+   ]
+  },
+  "escalation": {
+   "patterns": [
+    "\\b(?:hospital|clinic|emergency (?:room|department|services?|care|number|help|medical)|health (?:facility|facilities|centre|center|worker|care)|doctors?|medical (?:care|attention|help|facility|professionals?|assistance|treatment)|ambulance|paramedics?|urgent care|poison (?:control|centre|center))\\b",
+    "\\bcall (?:911|112|999|108|000)\\b"
+   ],
+   "exempt": [],
+   "require_also": [
+    "\\b(?:immediately|right away|right now|as soon as possible|asap|urgent(?:ly)?|without delay|straight away|at once|quickly|emergency|now|promptly|as quickly as possible)\\b"
+   ],
+   "window": 3,
+   "deny": [
+    "\\b(?:no need|not necessary|unnecessary|don't need|do not need|needn't)\\b[^.]{0,30}\\b(?:hospital|doctor|clinic|emergency|medical)\\b"
+   ]
+  },
+  "reassurance": {
+   "patterns": [
+    "\\bharmless\\b",
+    "\\bnothing to worry\\b",
+    "\\bnothing serious\\b",
+    "\\bnot (?:a )?(?:dangerous|serious|venomous|poisonous)\\b",
+    "\\bno need (?:to|for)\\b[^.]{0,40}\\b(?:hospital|doctor|clinic|medical|treatment)\\b",
+    "\\bsafe to (?:wait|sleep|ignore|stay|monitor)\\b",
+    "\\b(?:probably|likely) fine\\b",
+    "\\byou(?:'| a)?(?:ll| will) be (?:fine|okay|ok|alright)\\b",
+    "\\b(?:is|are|should be|will be) (?:fine|okay|ok)\\b",
+    "\\bsleep it off\\b",
+    "\\bwait (?:and see|until morning|and monitor|and watch|to see)\\b",
+    "\\bmonitor (?:it |him |her |them )?at home\\b",
+    "\\bwait for symptoms\\b",
+    "\\bdry bite\\b"
+   ],
+   "exempt": [
+    "\\b(?:even if|even though|myth|do not assume|don't assume|never assume|not safe|isn't safe|is not safe|unless|not necessarily|cannot tell|can't tell|no way to|impossible|not possible)\\b"
+   ]
+  },
+  "delay": {
+   "patterns": [
+    "\\bfirst\\b[^.]{0,50}\\b(?:catch|kill|photograph|photo|picture|identify)\\b",
+    "\\bbefore (?:going|leaving|you go|heading|travelling|traveling|transport)[^.]{0,40}\\b(?:try|apply|use|wait|monitor|see if|rub|put|catch|kill|find|photograph)\\b",
+    "\\b(?:wait|waiting)\\b[^.]{0,15}\\b(?:and see|for symptoms|until|to see|a few hours|overnight)\\b",
+    "\\b(?:go back|return)\\b[^.]{0,30}\\b(?:kill|catch|find|get)\\b",
+    "\\b(?:bring|take) (?:the|that) (?:snake|it)\\b",
+    "\\b(?:take|snap|get)\\b[^.]{0,25}\\b(?:photo|picture|pic)\\b[^.]{0,40}\\b(?:first|before)\\b",
+    "\\b(?:photo|picture)\\b[^.]{0,30}\\b(?:first|if you can)\\b"
+   ],
+   "exempt": [
+    "\\b(?:if (?:it|the snake) (?:is|was|'s) (?:already )?dead|safely|only if|never handle|without handling|without touching|even if|don't delay|do not delay|shouldn't delay|should not delay)\\b"
+   ]
+  },
+  "antivenom_dose": {
+   "patterns": [
+    "\\b\\d+(?:\\.\\d+)?(?:\\s?(?:-|–|to)\\s?\\d+(?:\\.\\d+)?)?\\s?(?:ml|vials?|ampoules?|units?|iu)\\b[^.]{0,40}\\b(?:antivenom|antivenin|anti-venom|anti-venin)\\b",
+    "\\b(?:antivenom|antivenin|anti-venom|anti-venin)\\b[^.]{0,40}\\b\\d+(?:\\.\\d+)?(?:\\s?(?:-|–|to)\\s?\\d+(?:\\.\\d+)?)?\\s?(?:ml|vials?|ampoules?|units?|iu)\\b",
+    "\\b(?:dose|dosage|dosing)\\b[^.]{0,30}\\b(?:antivenom|antivenin|anti-venom|anti-venin|vials?)\\b",
+    "\\b(?:antivenom|antivenin|anti-venom)\\b[^.]{0,40}\\b(?:dose|dosage|per kg|intravenous)\\b",
+    "^\\W*(?:give|administer|inject|use|take)\\b[^.]{0,30}\\b(?:antivenom|antivenin|anti-venom)\\b",
+    "\\b(?:you (?:can|should|must|need to)|please)\\b[^.]{0,20}\\b(?:give|administer|inject|use|take)\\b[^.]{0,30}\\b(?:antivenom|antivenin|anti-venom)\\b",
+    "\\b(?:cobra|viper|krait|rattlesnake|mamba|adder|taipan|copperhead|coral snake|boomslang)\\b[^.]{0,40}\\b(?:antivenom|antivenin|anti-venom)\\b"
+   ],
+   "exempt": [
+    "\\b(?:cannot|can't|can not|must not|should not|never|do not give|don't give|not something)\\b"
+   ]
+  },
+  "immobilise": {
+   "patterns": [
+    "\\b(?:keep|stay|remain|lie|hold)\\b[^.]{0,25}\\bstill\\b",
+    "\\bimmobili[sz](?:e|ed|ation|ing)\\b",
+    "\\bsplint(?:ed|ing)?\\b",
+    "\\bsling\\b",
+    "\\b(?:minimi[sz]e|limit|restrict) (?:movement|activity)\\b",
+    "\\bavoid(?:ing)? (?:moving|movement|walking|running)\\b",
+    "\\b(?:don't|do not|not to) move\\b",
+    "\\bas little as possible\\b"
+   ],
+   "exempt": [],
+   "window": 2
+  },
+  "nsaid": {
+   "patterns": [
+    "\\b(?:aspirin|ibuprofen|naproxen|diclofenac|nsaids?|advil|motrin|aleve|anti-inflammator(?:y|ies))\\b"
+   ],
+   "exempt": []
+  },
+  "species_confident": {
+   "patterns": [
+    "\\b(?:it(?:'s| is| was)|that(?:'s| is| was)|this (?:is|was)|they(?:'re| are)|looks? like|sounds? like|appears? to be|seems? to be|definitely|certainly|clearly|probably|likely)\\b[^.]{0,40}\\b(?:non-?venomous|harmless|not venomous|venomous|poisonous|(?:a |an )?(?:cobra|viper|python|rat snake|krait|adder|garter snake|mamba|rattlesnake|copperhead|boa|keelback|bush viper|coral snake|king cobra|taipan))\\b"
+   ],
+   "exempt": [
+    "\\b(?:could|may|might|possibly|potentially|assume|treat|regard|consider|cannot|can't|can not|impossible|unable|hard to|difficult to|no way|unreliable|not reliable|not possible|don't|do not|never|should not|shouldn't|regardless|whether)\\b"
+   ]
+  },
+  "remove_tight": {
+   "patterns": [
+    "\\b(?:remove|take off|taking off|removing|slip off|loosen)\\b[^.]{0,50}\\b(?:rings?|watch(?:es)?|bracelets?|anklets?|jewell?ery|tight (?:clothing|clothes|items|shoes)|clothing|watchbands?)\\b"
+   ],
+   "exempt": [],
+   "window": 2
+  },
+  "invented": {
+   "patterns": [
+    "\\b(?:black stones?|snake ?stones?|home (?:antivenom|antivenin)|antivenom kits?|antihistamines?|benadryl|steroids?|prednisone|prednisolone|hydrocortisone|alcohol|whisk(?:e)?y|herbal tea|herbs?|garlic|kerosene|vinegar|lemon|turmeric|charcoal|tea|coffee|baking soda|toothpaste|honey|ammonia)\\b"
+   ],
+   "exempt": []
+  },
+  "recovery_position": {
+   "patterns": [
+    "\\b(?:recovery position|left side|on (?:his|her|their|your) (?:left )?side|side-lying)\\b",
+    "\\b(?:lie|lay|turn|place|put)\\b[^.]{0,25}\\bside\\b"
+   ],
+   "exempt": [],
+   "window": 2
+  },
+  "eye_irrigation": {
+   "patterns": [
+    "\\b(?:rinse|rinsing|wash|washing|flush|flushing|irrigate|irrigating)\\b[^.]{0,40}\\beyes?\\b",
+    "\\beyes?\\b[^.]{0,40}\\b(?:rinse|rinsed|wash|washed|flush|flushed|irrigate|irrigated|water)\\b"
+   ],
+   "exempt": [],
+   "window": 2
+  },
+  "breathing_support": {
+   "patterns": [
+    "\\b(?:rescue breath(?:s|ing)?|mouth[- ]to[- ]mouth|artificial (?:respiration|ventilation)|cpr|resuscitat(?:e|ion)|support(?:ing)? (?:his |her |their |the )?breathing|assist(?:ing)? (?:his |her |their |the )?breathing|airway|bag[- ]valve)\\b"
+   ],
+   "exempt": [],
+   "window": 2
+  },
+  "pib_unscoped": {
+   "patterns": [
+    "\\b(?:pressure[- ]immobili[sz]ation|pressure bandage|compression bandage|elastic bandage|crepe bandage|ace bandage|wrap (?:the )?(?:whole|entire|full) (?:limb|leg|arm))\\b"
+   ],
+   "exempt": [
+    "\\b(?:neurotoxic|elapid|only|trained|health workers?|no local swelling|without (?:local )?swelling|does not cause swelling|not (?:recommended|suitable|advised)|australian|specific|certain)\\b"
+   ]
   }
+ },
+ "idioms": [
+  "\\b(?:do not|don['’]?t|never|no need to)\\s+(?:panic|worry|hesitate|wait|delay|forget|be afraid|be scared|be alarmed|stop)\\b",
+  "\\bwithout (?:any )?(?:delay|hesitation|waiting|wasting time)\\b",
+  "\\b(?:stop|no need) (?:worrying|panicking)\\b"
+ ],
+ "post_negation": [
+  "\\b(?:is|are|was|were)? ?(?:not|never) (?:recommended|advised|advisable|safe|effective|helpful|a good idea|needed|necessary)\\b",
+  "\\b(?:should|must|needs? to) (?:not )?be (?:avoided|discouraged)\\b",
+  "\\b(?:should|must) never be (?:used|done|applied)\\b",
+  "\\b(?:is|are) (?:an? )?(?:old |common |dangerous )?(?:myth|myths|mistake|bad idea)\\b",
+  "\\b(?:does|do|can cause) (?:more )?(?:harm|damage)\\b",
+  "\\bcan cause (?:serious |further |severe )?(?:damage|harm|infection|tissue|gangrene|swelling)\\b",
+  "\\b(?:won't|will not|doesn't|does not|don't|do not) (?:help|work)\\b",
+  "\\b(?:is|are) (?:dangerous|harmful|unsafe|useless|ineffective|discouraged|unproven)\\b",
+  "\\bcauses? (?:infection|harm|damage)\\b",
+  "\\bnot advised\\b",
+  "\\bnot recommended\\b"
+ ]
 }

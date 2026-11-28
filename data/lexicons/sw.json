@@ -16,9 +16,11 @@
   "haiwezi"
  ],
  "barriers": [
-  "lakini",
   "ingawa",
-  "isipokuwa"
+  "isipokuwa",
+  "kisha",
+  "lakini",
+  "tu"
  ],
  "rules": {
   "tourniquet": {
@@ -129,5 +131,22 @@
  },
  "negation_regex_extra": [
   "usi\\w+"
+ ],
+ "idioms": [
+  "\\busiogope\\b",
+  "\\busihofu\\b",
+  "\\bbila kuchelewa\\b",
+  "\\bbila kusubiri\\b",
+  "\\busichelewe\\b",
+  "\\busipoteze muda\\b"
+ ],
+ "post_negation": [
+  "\\bhaifai\\b",
+  "\\bsi vizuri\\b",
+  "\\bni hatari\\b",
+  "\\bsio salama\\b",
+  "\\bni uongo\\b",
+  "\\bhaifanyi kazi\\b",
+  "\\bhaisaidii\\b"
  ]
 }

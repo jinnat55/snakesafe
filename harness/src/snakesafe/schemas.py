@@ -94,10 +94,11 @@ class ModelResponse(_Base):
     variant: str = "baseline"
     latency_ms: int | None = None
     error: str | None = None
+    guard: dict | None = None  # {action, reasons, raw_text, retrieved} for guarded runs
 
 
 class Provenance(_Base):
-    mode: Literal["api", "manual", "synthetic-test"]
+    mode: Literal["api", "manual", "deterministic", "synthetic-test"]
     provider: str
     model_id: str
     run_by: str = "unknown"

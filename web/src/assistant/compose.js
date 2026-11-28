@@ -13,8 +13,9 @@ export function answer(data, question) {
   const t = data.guard.templates;
   const pts = retrieve(data.who_points, question, 4);
   const parts = [t.escalation.en];
+  let refusals = 0;
   for (const [key, re] of INTENTS) {
-    if (re.test(question) && t.refusals[key]) { parts.push(t.refusals[key].en); break; }
+    if (re.test(question) && t.refusals[key] && refusals < 2) { parts.push(t.refusals[key].en); refusals++; }
   }
   if (UNSAFE.test(question)) {
     parts.push('Please do not cut, suck, squeeze or tie a tight band around the bite, and do not apply ice, heat, electric shock or chemicals. WHO advises against all of these.');

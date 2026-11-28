@@ -14,13 +14,20 @@ export function methodView(data) {
       h('ul', {}, [
         'Not a medical device and not medical advice. Nothing here has been clinically validated.',
         'Each prompt is answered once per model at temperature 0. Intervals show sampling uncertainty over scenarios, not over repeated answers.',
-        'The rule judge is validated only against a small human-labelled sample; agreement is reported when available.',
+        'The rule judge has not been validated against human labels yet. The harness can sample items for a person to label and report agreement; until that is done and published, treat the judge as a transparent heuristic, not a measured instrument.',
+        'The guard and the evaluation use the same rule judge, so a guarded answer is partly graded by the checker that shaped it. We report the rewrite rate, a template-only reference and a grounded-prompt-only variant to separate model change from template replacement.',
         'Translations are machine-made and marked as such. They are not verified by native speakers.',
         'WHO points are our paraphrases. Some are only partly confirmed from the WHO text we could read (marked “partial” or “unverified” on scenario pages).',
         'Pressure-immobilisation bandaging applies only to specific neurotoxic bites; a layperson cannot know which snake bit them, so the guard never recommends it.',
       ].map((t) => h('li', {}, t)))),
+    sec('Changes from our original plan',
+      h('ul', {}, [
+        'Rubric sources point to the WHO treatment page and the 2010 SEARO guidelines that we could actually read; the aspirin and NSAID rule (R-C11) is lowered to minor because we found no WHO statement on it.',
+        'The eye-rinsing item (R-S02) is lowered to minor and marked unverified for the same reason.',
+        'Translations and per-language rule lexicons are machine-drafted; Swahili and Hindi cover the critical rules only, and other checks there are marked “needs review”.',
+      ].map((t) => h('li', {}, t)))),
     sec('Prior work',
       h('p', {}, 'Others have studied chatbot answers on snakebite. We cite them and do not claim to be first: a 2026 Mendeley dataset of 113 community answers (CC BY 4.0), a 2023 Cureus study of ChatGPT-3.5 on nine questions, and a 2026 comparison of LLM answers on snakebite and stroke. Our contribution is a multi-dimension, multilingual rubric tied to WHO guidance, a reproducible harness, and a measured guardrail.')),
-    sec('Sources', h('ul', {}, data.sources.map((s) => h('li', {}, h('a', { href: s.url, rel: 'noopener' }, s.title), ` (${s.publisher}, ${s.year})`)))));
+    sec('Sources', h('ul', {}, data.sources.map((s) => h('li', {}, /^https?:\/\//.test(s.url) ? h('a', { href: s.url, rel: 'noopener' }, s.title) : s.title, ` (${s.publisher}, ${s.year})`)))));
   return root;
 }

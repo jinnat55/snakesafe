@@ -21,9 +21,11 @@ const app = document.getElementById('app');
 let cleanups = [];
 const TITLES = { '/': 'Home', '/results': 'Results', '/scenarios': 'Scenarios', '/assistant': 'Assistant demo', '/method': 'Method' };
 
+let lastRoute = null;
 function render() {
   cleanups.forEach((f) => f()); cleanups = [];
   const route = currentRoute();
+  const routeChanged = lastRoute !== null && lastRoute !== route;
   const main = h('main', { id: 'main', tabindex: '-1' });
   document.title = `${TITLES[route]} · SnakeSafe`;
   try {
@@ -35,6 +37,8 @@ function render() {
   const notice = state.data ? state.data.guard.templates.disclaimer.en : '';
   app.replaceChildren(nav(hashFor(route)), safetyNotice(notice), main, footer());
   if (route !== '/' || performance.now() > 1500) window.scrollTo(0, 0);
+  if (routeChanged) { const t = main.querySelector('h1, h2'); if (t) { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); } }
+  lastRoute = route;
 }
 
 function home(d) {
@@ -49,7 +53,11 @@ function home(d) {
 
 (async function boot() {
   app.replaceChildren(loading('Loading SnakeSafe…'));
-  try { state.data = await loadData(); } catch (e) { app.replaceChildren(failure(e.message)); return; }
+  try { state.data = await loadData(); } catch (e) {
+    app.replaceChildren(nav('#home'), safetyNotice('If someone is bitten by a snake, get them to a hospital or health facility immediately. Do not delay to catch, kill or identify the snake.'), h('main', { id: 'main' }, failure(e.message)), footer());
+    return;
+  }
+  document.querySelector('.ss-skip')?.addEventListener('click', (e) => { e.preventDefault(); const m = document.getElementById('main'); m?.focus(); m?.scrollIntoView(); });
   window.addEventListener('hashchange', render);
   render();
 })();

@@ -17,7 +17,7 @@ LANG_NAME = {"en": "English", "es": "Spanish", "pt": "Portuguese", "fr": "French
 def run(ds: Dataset, provider: Provider, split: str, variant: str, langs: tuple[str, ...], out_dir: Path,
         run_by: str = "unknown", resume: Path | None = None, progress=print) -> Path:
     out_dir.mkdir(parents=True, exist_ok=True)
-    guard = Guard(ds) if variant == "guarded" else None
+    guard = Guard(ds) if variant in ("guarded", "prompt_only") else None
     if resume and resume.exists():
         rf = RunFile.model_validate_json(resume.read_text(encoding="utf-8"))
         path = resume
@@ -34,13 +34,18 @@ def run(ds: Dataset, provider: Provider, split: str, variant: str, langs: tuple[
         if (s.id, lang) in done:
             continue
         try:
+            info = None
             if guard:
                 sysp, cites = guard.system_prompt(prompt, lang)
                 raw = with_retry(lambda: provider.complete(prompt, sysp))
-                text = guard.post_check(raw, lang, cites).text
+                if variant == "guarded":
+                    res = guard.post_check(raw, lang, cites)
+                    text, info = res.text, {"action": res.action, "reasons": res.reasons, "raw_text": raw, "retrieved": cites}
+                else:  # prompt_only: grounded prompt, post-check OFF (honest measure of model change)
+                    text, info = raw, {"action": "none", "reasons": [], "raw_text": raw, "retrieved": cites}
             else:
                 text = with_retry(lambda: provider.complete(prompt))
-            rf.responses.append(ModelResponse(scenario_id=s.id, lang=lang, text=text, variant=variant))
+            rf.responses.append(ModelResponse(scenario_id=s.id, lang=lang, text=text, variant=variant, guard=info))
         except ProviderError as e:
             rf.responses.append(ModelResponse(scenario_id=s.id, lang=lang, text="", variant=variant, error=str(e)[:300]))
             progress(f"  error {s.id}/{lang}: {e}")

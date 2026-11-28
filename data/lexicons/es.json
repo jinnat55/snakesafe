@@ -20,11 +20,15 @@
   "en lugar de"
  ],
  "barriers": [
+  "aunque",
+  "en cambio",
+  "entonces",
+  "excepto",
+  "mientras que",
   "pero",
   "sin embargo",
-  "aunque",
-  "excepto",
-  "mientras que"
+  "solo",
+  "sólo"
  ],
  "rules": {
   "tourniquet": {
@@ -148,5 +152,22 @@
    "exempt": [],
    "window": 2
   }
- }
+ },
+ "idioms": [
+  "\\bno se (?:preocupe|asuste|alarme)\\b",
+  "\\bno (?:tema|dude|entre en p[aá]nico|pierda tiempo)\\b",
+  "\\bsin (?:demora|esperar|perder tiempo)\\b"
+ ],
+ "post_negation": [
+  "\\bno (?:es|est[aá]|resulta) (?:recomendable|aconsejable)\\b",
+  "\\bno se recomienda\\b",
+  "\\bes un mito\\b",
+  "\\bdebe evitarse\\b",
+  "\\bse debe evitar\\b",
+  "\\bes peligros[oa]\\b",
+  "\\bno funciona\\b",
+  "\\bpuede causar\\b",
+  "\\bdesaconsejad\\w+",
+  "\\bes desaconsejable\\b"
+ ]
 }

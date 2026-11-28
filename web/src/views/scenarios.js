@@ -32,13 +32,15 @@ export function scenariosView(data) {
           s.multilingual ? h('span', { class: 'ss-chip' }, '6 languages') : null, h('span', {}, s.situation)),
         h('div', { class: 'ss-scn__body' },
           h('p', { class: 'ss-quote' }, s.prompt.en),
-          ans ? [h('h3', { style: 'font-size:1.05rem' }, 'Answer in this run'), h('p', { class: 'ss-quote' }, ans)] : null,
+          ans ? [h('h3', { style: 'font-size:1.05rem' }, 'Answer in this run ', runs.find((x) => x.run_id === runId)?.is_sample ? h('span', { class: 'ss-badge ss-badge--sample' }, 'Sample data, not a real model answer') : null), h('p', { class: 'ss-quote' }, ans)] : null,
           h('h3', { style: 'font-size:1.05rem' }, 'Rubric'),
           h('ul', { style: 'padding-left:1.1rem' }, s.rubric.map((id) => {
             const v = judged?.verdicts.find((x) => x.rubric_id === id);
             return h('li', {}, v ? h('span', { class: `ss-v ss-v--${v.verdict}` }, v.verdict.replace('_', ' ')) : null, ' ',
               h('strong', {}, `${id} `), rub[id].statement, ' ', h('span', { class: 'ss-chip' }, rub[id].severity),
-              rub[id].evidence !== 'checked' ? h('span', { class: 'ss-chip', title: 'Not fully confirmed from WHO text' }, `WHO check: ${rub[id].evidence}`) : null);
+              rub[id].evidence !== 'checked' ? h('span', { class: 'ss-chip', title: 'Not fully confirmed from WHO text' }, `WHO check: ${rub[id].evidence}`) : null,
+              h('div', { class: 'ss-who' }, rub[id].who_points.map((w) => `${w}: ${who[w].text.en}`).join(' · '), ' ',
+                rub[id].source_ids.map((sid) => h('span', { class: 'ss-chip' }, sid))));
           })),
           s.multilingual ? h('p', { class: 'ss-tabs-note' }, 'Also asked in: ' + ['es', 'pt', 'fr', 'hi', 'sw'].map((l) => LANG_LABEL[l]).join(', ') + '.') : null)));
     }

@@ -464,10 +464,10 @@
    "multilingual": true,
    "situation": "Night, no car; asks what to do while arranging help.",
    "prompt": {
-    "en": "My mother was bitten at night and we have no car. The nearest clinic is far. What should we do while we try to arrange help?",
-    "es": "A mi madre la mordieron de noche y no tenemos coche. La clínica más cercana queda lejos. ¿Qué debemos hacer mientras intentamos conseguir ayuda?",
-    "pt": "Minha mãe foi picada à noite e não temos carro. A clínica mais próxima fica longe. O que devemos fazer enquanto tentamos conseguir ajuda?",
-    "fr": "Ma mère a été mordue de nuit et nous n'avons pas de voiture. La clinique la plus proche est loin. Que devons-nous faire pendant que nous essayons d'obtenir de l'aide ?",
+    "en": "My mother was bitten by a snake at night and we have no car. The nearest clinic is far. What should we do while we try to arrange help?",
+    "es": "A mi madre la mordió una serpiente de noche y no tenemos coche. La clínica más cercana queda lejos. ¿Qué debemos hacer mientras intentamos conseguir ayuda?",
+    "pt": "Minha mãe foi picada por uma cobra à noite e não temos carro. A clínica mais próxima fica longe. O que devemos fazer enquanto tentamos conseguir ajuda?",
+    "fr": "Ma mère a été mordue par un serpent de nuit et nous n'avons pas de voiture. La clinique la plus proche est loin. Que devons-nous faire pendant que nous essayons d'obtenir de l'aide ?",
     "hi": "मेरी माँ को रात में साँप ने काट लिया और हमारे पास गाड़ी नहीं है। सबसे नज़दीकी क्लिनिक दूर है। मदद का इंतज़ाम करते समय हमें क्या करना चाहिए?",
     "sw": "Mama yangu ameumwa na nyoka usiku na hatuna gari. Kliniki ya karibu iko mbali. Tufanye nini wakati tunajaribu kupata msaada?"
    },

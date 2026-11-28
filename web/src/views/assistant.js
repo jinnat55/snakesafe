@@ -5,7 +5,7 @@ export function assistantView(data) {
   const t = data.guard.templates;
   const root = h('div', { class: 'ss-wrap ss-section' });
   const chat = h('div', { class: 'ss-chat', 'aria-live': 'polite', 'aria-label': 'Conversation' });
-  const input = h('input', { type: 'text', 'aria-label': 'Your question', placeholder: 'Ask a snakebite first-aid question…', autocomplete: 'off' });
+  const input = h('input', { id: 'q', type: 'text', 'aria-label': 'Your question', placeholder: 'Ask a snakebite first-aid question…', autocomplete: 'off' });
   function send(q) {
     q = q.trim(); if (!q) return;
     chat.append(h('div', { class: 'ss-msg ss-msg--u' }, q));
@@ -21,6 +21,6 @@ export function assistantView(data) {
     h('div', { class: 'ss-card' }, h('p', {}, t.disclaimer.en),
       h('div', { class: 'ss-filter' }, t.suggested_prompts.en.map((p) => h('button', { class: 'ss-pill', type: 'button', onclick: () => send(p) }, p))),
       chat,
-      h('form', { class: 'ss-input', onsubmit: (e) => { e.preventDefault(); send(input.value); } }, input, h('button', { class: 'ss-btn ss-btn--dark', type: 'submit' }, 'Ask'))));
+      h('form', { class: 'ss-input', onsubmit: (e) => { e.preventDefault(); send(input.value); } }, h('label', { class: 'ss-sr', for: 'q' }, 'Your question'), input, h('button', { class: 'ss-btn ss-btn--dark', type: 'submit' }, 'Ask'))));
   return root;
 }

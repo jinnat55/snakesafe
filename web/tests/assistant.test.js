@@ -26,5 +26,5 @@ describe('assistant', () => {
 describe('data', () => {
   it('validates the bundle', () => { expect(validate(data)).toBe(data); });
   it('rejects bad data', () => { expect(() => validate({})).toThrow(); expect(() => validate(null)).toThrow(); });
-  it('sample runs are flagged', () => { expect(pairs(data).every((p) => p.sample)).toBe(data.has_real_results === false); });
+  it('sample runs are flagged', () => { expect(pairs(data).filter((p) => !p.reference).every((p) => p.sample)).toBe(data.has_real_results === false); });
 });

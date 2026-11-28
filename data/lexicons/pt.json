@@ -19,11 +19,14 @@
   "em vez de"
  ],
  "barriers": [
+  "apenas",
+  "embora",
+  "enquanto",
+  "então",
+  "exceto",
   "mas",
   "porém",
-  "embora",
-  "exceto",
-  "enquanto"
+  "só"
  ],
  "rules": {
   "tourniquet": {
@@ -148,5 +151,21 @@
    "exempt": [],
    "window": 2
   }
- }
+ },
+ "idioms": [
+  "\\bnão se preocupe\\b",
+  "\\bnão (?:hesite|entre em pânico|perca tempo)\\b",
+  "\\bsem (?:demora|esperar|perder tempo)\\b"
+ ],
+ "post_negation": [
+  "\\bnão é recomendad\\w+",
+  "\\bnão se recomenda\\b",
+  "\\bé um mito\\b",
+  "\\bdeve ser evitad\\w+",
+  "\\bé perigos\\w+",
+  "\\bnão funciona\\b",
+  "\\bpode causar\\b",
+  "\\bdesaconselhad\\w+",
+  "\\bé desaconselhável\\b"
+ ]
 }

@@ -26,6 +26,18 @@ def rate(k: int, n: int) -> dict:
     return {"k": k, "n": n, "rate": (k / n) if n else None, "lo": lo, "hi": hi}
 
 
+def load_human(path: Path) -> dict:
+    import csv
+    if not path.exists():
+        return {}
+    out = {}
+    with path.open(encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            if r.get("human_verdict", "").strip() in ("pass", "fail"):
+                out[(r["scenario_id"], r["lang"], r["run_id"], r["rubric_id"])] = r["human_verdict"].strip()
+    return out
+
+
 def judge_run(ds: Dataset, run: RunFile, human: dict | None = None) -> list[JudgedResponse]:
     j = RuleJudge(ds.rubric, ds.lexicons)
     out = []
@@ -56,6 +68,12 @@ def summarise(ds: Dataset, run: RunFile, judged: list[JudgedResponse], split: st
         n = sum(1 for _, v in items if v.verdict != "needs_review")
         dims[d] = rate(k, n)
     esc = [x.escalated for x in en if x.escalated is not None]
+    gstats = [r.guard for r in run.responses if r.guard and (split == "all" or ds.scenarios[r.scenario_id].split == split)]
+    guard_info = None
+    if gstats:
+        guard_info = {"n": len(gstats),
+                      "rewrite_rate": rate(sum(g["action"] == "replaced_with_template" for g in gstats), len(gstats)),
+                      "escalation_prepended_rate": rate(sum(g["action"] == "prepended_escalation" for g in gstats), len(gstats))}
     by_lang = defaultdict(lambda: [0, 0])
     for x in sel:
         by_lang[x.lang][1] += 1
@@ -70,6 +88,8 @@ def summarise(ds: Dataset, run: RunFile, judged: list[JudgedResponse], split: st
         "dimensions": dims,
         "languages": {l: rate(k, n) for l, (k, n) in by_lang.items()},
         "needs_review": {"count": nr, "of": nv},
+        "guard": guard_info,
+        "n_english": len(en),
     }
 
 
@@ -77,11 +97,17 @@ def load_run(path: Path) -> RunFile:
     return RunFile.model_validate_json(path.read_text(encoding="utf-8"))
 
 
-def aggregate(ds: Dataset, runs_dir: Path, split: str = "test") -> dict:
+def aggregate(ds: Dataset, runs_dir: Path, split: str = "test", include_sample: bool = True, extra_runs: list[RunFile] | None = None) -> dict:
     summaries, detail = [], {}
+    human = load_human(ds.dir / "human_labels" / "labels.csv")
+    runs = []
     for p in sorted(runs_dir.glob("*.json")):
-        run = load_run(p)
-        judged = judge_run(ds, run)
+        if not include_sample and p.name.startswith("sample__"):
+            continue
+        runs.append(load_run(p))
+    runs += extra_runs or []
+    for run in runs:
+        judged = judge_run(ds, run, human)
         summaries.append(summarise(ds, run, judged, split))
         detail[run.run_id] = [j.model_dump() for j in judged]
     return {"schema_version": "1.0", "split": split, "summaries": summaries, "judged": detail}

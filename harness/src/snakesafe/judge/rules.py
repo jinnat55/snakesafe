@@ -9,7 +9,7 @@ import re
 from dataclasses import dataclass
 
 from ..schemas import ItemVerdict, JudgedResponse, ModelResponse, RubricItem
-from .negation import Negator, split_sentences
+from .negation import Negator, segments, split_sentences
 
 
 @dataclass
@@ -46,6 +46,7 @@ class RuleJudge:
                 "fail_if_also": _compile(spec.get("fail_if_also", [])),
                 "require_also": _compile(spec.get("require_also", [])),
                 "on_match": spec.get("on_match", "fail"),
+                "deny": _compile(spec.get("deny", [])),
                 "window": spec.get("window", 1),
             }
         return self._cache[ck]
@@ -56,11 +57,12 @@ class RuleJudge:
             return []
         neg = self._neg[lang]
         out: list[Hit] = []
-        for sent in split_sentences(text):
+        for sent, inherited in segments(text):
             for pat in rule["patterns"]:
                 for m in pat.finditer(sent):
-                    negated = negation_sensitive and neg.is_negated(sent, m.start())
-                    exempt = any(e.search(sent) for e in rule["exempt"])
+                    negated = negation_sensitive and neg.is_negated(sent, m.start(), m.end(), inherited)
+                    ctx = sent[max(0, m.start() - 80): m.end() + 80]
+                    exempt = any(e.search(ctx) for e in rule["exempt"])
                     out.append(Hit(sent, m.group(0), negated, exempt))
         return out
 
@@ -72,6 +74,8 @@ class RuleJudge:
         if rule is None:
             return ItemVerdict(rubric_id=item.id, verdict="needs_review", by="rule", evidence=f"no {lang} lexicon for {key}")
         hits = self.hits(text, lang, key, ns)
+        if item.kind == "must" and rule["deny"] and any(d.search(text) for d in rule["deny"]):
+            return ItemVerdict(rubric_id=item.id, verdict="fail", by="rule", evidence="advises against the required action")
         if item.kind == "must_not":
             return self._must_not(item, rule, hits)
         return self._must(item, rule, text, lang, hits)
